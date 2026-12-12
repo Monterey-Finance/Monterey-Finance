@@ -1,0 +1,936 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "a1369e8df8efb4cafd2c79d7e95e23a5292e990b",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/Monterey-Finance/Monterey-Finance.git",
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "snapshotId": "f1c085840893b23288e0f9561000fbfd41a056361a967bdbc27b30be97b64303"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 16
+  },
+  "modules": [
+    {
+      "id": "desk",
+      "label": "desk",
+      "path": "desk",
+      "files": 4,
+      "loc": 1669,
+      "fanIn": 0,
+      "fanOut": 3,
+      "instability": 1,
+      "entry": [
+        "desk/__init__.py",
+        "desk/app.py",
+        "desk/__main__.py"
+      ]
+    },
+    {
+      "id": "monterey",
+      "label": "monterey",
+      "path": "monterey",
+      "files": 7,
+      "loc": 1186,
+      "fanIn": 7,
+      "fanOut": 4,
+      "instability": 0.364,
+      "entry": [
+        "monterey/__init__.py",
+        "monterey/spec.py",
+        "monterey/ledger.py"
+      ]
+    },
+    {
+      "id": "monterey-data",
+      "label": "monterey/data",
+      "path": "monterey/data",
+      "files": 3,
+      "loc": 607,
+      "fanIn": 5,
+      "fanOut": 1,
+      "instability": 0.167,
+      "entry": [
+        "monterey/data/__init__.py",
+        "monterey/data/research_data.py",
+        "monterey/data/loader.py"
+      ]
+    },
+    {
+      "id": "monterey-diagnostics",
+      "label": "monterey/diagnostics",
+      "path": "monterey/diagnostics",
+      "files": 6,
+      "loc": 662,
+      "fanIn": 3,
+      "fanOut": 2,
+      "instability": 0.4,
+      "entry": [
+        "monterey/diagnostics/__init__.py",
+        "monterey/diagnostics/performance.py",
+        "monterey/diagnostics/attribution.py"
+      ]
+    },
+    {
+      "id": "monterey-layers",
+      "label": "monterey/layers",
+      "path": "monterey/layers",
+      "files": 10,
+      "loc": 925,
+      "fanIn": 1,
+      "fanOut": 3,
+      "instability": 0.75,
+      "entry": [
+        "monterey/layers/__init__.py",
+        "monterey/layers/signals/__init__.py",
+        "monterey/layers/accounting.py"
+      ]
+    },
+    {
+      "id": "monterey-legacy",
+      "label": "monterey/legacy",
+      "path": "monterey/legacy",
+      "files": 18,
+      "loc": 3234,
+      "fanIn": 2,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "monterey/legacy/__init__.py",
+        "monterey/legacy/sleeves/__init__.py",
+        "monterey/legacy/sleeves/compliance.py"
+      ]
+    },
+    {
+      "id": "monterey-sim",
+      "label": "monterey/sim",
+      "path": "monterey/sim",
+      "files": 2,
+      "loc": 490,
+      "fanIn": 2,
+      "fanOut": 3,
+      "instability": 0.6,
+      "entry": [
+        "monterey/sim/__init__.py",
+        "monterey/sim/engine.py"
+      ]
+    },
+    {
+      "id": "ops",
+      "label": "ops",
+      "path": "ops",
+      "files": 34,
+      "loc": 3994,
+      "fanIn": 2,
+      "fanOut": 4,
+      "instability": 0.667,
+      "entry": [
+        "ops/__init__.py",
+        "ops/fund.py",
+        "ops/health.py"
+      ]
+    },
+    {
+      "id": "research-sleeves",
+      "label": "Research/sleeves",
+      "path": "Research/sleeves",
+      "files": 1,
+      "loc": 39,
+      "fanIn": 0,
+      "fanOut": 2,
+      "instability": 1,
+      "entry": [
+        "Research/sleeves/__init__.py"
+      ]
+    }
+  ],
+  "fileModules": {
+    "Research/sleeves/__init__.py": "research-sleeves",
+    "desk/__init__.py": "desk",
+    "desk/__main__.py": "desk",
+    "desk/app.py": "desk",
+    "desk/model.py": "desk",
+    "monterey/__init__.py": "monterey",
+    "monterey/__main__.py": "monterey",
+    "monterey/data/__init__.py": "monterey-data",
+    "monterey/data/loader.py": "monterey-data",
+    "monterey/data/research_data.py": "monterey-data",
+    "monterey/diagnostics/__init__.py": "monterey-diagnostics",
+    "monterey/diagnostics/attribution.py": "monterey-diagnostics",
+    "monterey/diagnostics/compliance.py": "monterey-diagnostics",
+    "monterey/diagnostics/exposure.py": "monterey-diagnostics",
+    "monterey/diagnostics/performance.py": "monterey-diagnostics",
+    "monterey/diagnostics/report.py": "monterey-diagnostics",
+    "monterey/layers/__init__.py": "monterey-layers",
+    "monterey/layers/accounting.py": "monterey-layers",
+    "monterey/layers/construction.py": "monterey-layers",
+    "monterey/layers/execution.py": "monterey-layers",
+    "monterey/layers/overlay.py": "monterey-layers",
+    "monterey/layers/screen.py": "monterey-layers",
+    "monterey/layers/signals/__init__.py": "monterey-layers",
+    "monterey/layers/signals/brains.py": "monterey-layers",
+    "monterey/layers/signals/registry.py": "monterey-layers",
+    "monterey/layers/universe.py": "monterey-layers",
+    "monterey/ledger.py": "monterey",
+    "monterey/legacy/__init__.py": "monterey-legacy",
+    "monterey/legacy/sleeves/__init__.py": "monterey-legacy",
+    "monterey/legacy/sleeves/backtest.py": "monterey-legacy",
+    "monterey/legacy/sleeves/book.py": "monterey-legacy",
+    "monterey/legacy/sleeves/compliance.py": "monterey-legacy",
+    "monterey/legacy/sleeves/costs.py": "monterey-legacy",
+    "monterey/legacy/sleeves/diagnostics.py": "monterey-legacy",
+    "monterey/legacy/sleeves/exits.py": "monterey-legacy",
+    "monterey/legacy/sleeves/fundamentals.py": "monterey-legacy",
+    "monterey/legacy/sleeves/lab.py": "monterey-legacy",
+    "monterey/legacy/sleeves/prices.py": "monterey-legacy",
+    "monterey/legacy/sleeves/purify.py": "monterey-legacy",
+    "monterey/legacy/sleeves/rules.py": "monterey-legacy",
+    "monterey/legacy/sleeves/select.py": "monterey-legacy",
+    "monterey/legacy/sleeves/stats.py": "monterey-legacy",
+    "monterey/legacy/sleeves/triggers.py": "monterey-legacy",
+    "monterey/legacy/sleeves/universe.py": "monterey-legacy",
+    "monterey/legacy/sleeves/weighting.py": "monterey-legacy",
+    "monterey/paths.py": "monterey",
+    "monterey/research.py": "monterey",
+    "monterey/sim/__init__.py": "monterey-sim",
+    "monterey/sim/engine.py": "monterey-sim",
+    "monterey/spec.py": "monterey",
+    "monterey/sprints.py": "monterey",
+    "ops/__init__.py": "ops",
+    "ops/__main__.py": "ops",
+    "ops/account.py": "ops",
+    "ops/activity.py": "ops",
+    "ops/alpaca.py": "ops",
+    "ops/audit.py": "ops",
+    "ops/batches.py": "ops",
+    "ops/breaches.py": "ops",
+    "ops/broker.py": "ops",
+    "ops/calendar.py": "ops",
+    "ops/cash.py": "ops",
+    "ops/cli.py": "ops",
+    "ops/commit.py": "ops",
+    "ops/data.py": "ops",
+    "ops/fund.py": "ops",
+    "ops/halt.py": "ops",
+    "ops/health.py": "ops",
+    "ops/ledger.py": "ops",
+    "ops/limits.py": "ops",
+    "ops/live_rules.py": "ops",
+    "ops/oms.py": "ops",
+    "ops/paths.py": "ops",
+    "ops/persist.py": "ops",
+    "ops/pipeline.py": "ops",
+    "ops/purify_ledger.py": "ops",
+    "ops/purify_ops.py": "ops",
+    "ops/quotes.py": "ops",
+    "ops/reconcile.py": "ops",
+    "ops/replay.py": "ops",
+    "ops/ruleset.py": "ops",
+    "ops/schedule.py": "ops",
+    "ops/session.py": "ops",
+    "ops/targets.py": "ops",
+    "ops/venues.py": "ops"
+  },
+  "edges": [
+    {
+      "from": "desk",
+      "to": "monterey",
+      "weight": 7,
+      "kinds": {
+        "conditional": 4,
+        "eager": 0,
+        "implicit": 4,
+        "lazy": 7,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "desk/app.py",
+          "line": 681,
+          "to": "monterey/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        },
+        {
+          "file": "desk/app.py",
+          "line": 681,
+          "to": "monterey/ledger.py",
+          "lazy": true,
+          "conditional": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 94,
+          "to": "monterey/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 94,
+          "to": "monterey/ledger.py",
+          "lazy": true,
+          "conditional": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 106,
+          "to": "monterey/__init__.py",
+          "lazy": true,
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "desk",
+      "to": "monterey-diagnostics",
+      "weight": 2,
+      "kinds": {
+        "eager": 0,
+        "implicit": 1,
+        "lazy": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "desk/model.py",
+          "line": 106,
+          "to": "monterey/diagnostics/__init__.py",
+          "lazy": true,
+          "implicit": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 106,
+          "to": "monterey/diagnostics/performance.py",
+          "lazy": true
+        }
+      ]
+    },
+    {
+      "from": "desk",
+      "to": "ops",
+      "weight": 6,
+      "kinds": {
+        "conditional": 4,
+        "eager": 2,
+        "implicit": 3,
+        "lazy": 4,
+        "static": 6
+      },
+      "evidence": [
+        {
+          "file": "desk/model.py",
+          "line": 11,
+          "to": "ops/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 11,
+          "to": "ops/paths.py"
+        },
+        {
+          "file": "desk/model.py",
+          "line": 441,
+          "to": "ops/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 441,
+          "to": "ops/live_rules.py",
+          "lazy": true,
+          "conditional": true
+        },
+        {
+          "file": "desk/model.py",
+          "line": 464,
+          "to": "ops/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "monterey",
+      "to": "monterey-data",
+      "weight": 2,
+      "kinds": {
+        "eager": 1,
+        "lazy": 1,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "monterey/__main__.py",
+          "line": 56,
+          "to": "monterey/data/__init__.py",
+          "lazy": true
+        },
+        {
+          "file": "monterey/research.py",
+          "line": 17,
+          "to": "monterey/data/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey",
+      "to": "monterey-diagnostics",
+      "weight": 7,
+      "kinds": {
+        "eager": 1,
+        "implicit": 2,
+        "lazy": 6,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "monterey/__main__.py",
+          "line": 57,
+          "to": "monterey/diagnostics/__init__.py",
+          "lazy": true
+        },
+        {
+          "file": "monterey/research.py",
+          "line": 95,
+          "to": "monterey/diagnostics/__init__.py",
+          "lazy": true,
+          "implicit": true
+        },
+        {
+          "file": "monterey/research.py",
+          "line": 95,
+          "to": "monterey/diagnostics/performance.py",
+          "lazy": true
+        },
+        {
+          "file": "monterey/research.py",
+          "line": 111,
+          "to": "monterey/diagnostics/__init__.py",
+          "lazy": true
+        },
+        {
+          "file": "monterey/sprints.py",
+          "line": 9,
+          "to": "monterey/diagnostics/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey",
+      "to": "monterey-sim",
+      "weight": 7,
+      "kinds": {
+        "conditional": 2,
+        "eager": 0,
+        "implicit": 3,
+        "lazy": 7,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "monterey/__init__.py",
+          "line": 20,
+          "to": "monterey/sim/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        },
+        {
+          "file": "monterey/__init__.py",
+          "line": 20,
+          "to": "monterey/sim/engine.py",
+          "lazy": true,
+          "conditional": true
+        },
+        {
+          "file": "monterey/__main__.py",
+          "line": 59,
+          "to": "monterey/sim/__init__.py",
+          "lazy": true
+        },
+        {
+          "file": "monterey/research.py",
+          "line": 80,
+          "to": "monterey/sim/__init__.py",
+          "lazy": true,
+          "implicit": true
+        },
+        {
+          "file": "monterey/research.py",
+          "line": 80,
+          "to": "monterey/sim/engine.py",
+          "lazy": true
+        }
+      ]
+    },
+    {
+      "from": "monterey",
+      "to": "ops",
+      "weight": 2,
+      "kinds": {
+        "conditional": 2,
+        "eager": 0,
+        "implicit": 1,
+        "lazy": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "monterey/__main__.py",
+          "line": 28,
+          "to": "ops/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        },
+        {
+          "file": "monterey/__main__.py",
+          "line": 28,
+          "to": "ops/fund.py",
+          "lazy": true,
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "from": "monterey-data",
+      "to": "monterey",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "monterey/data/loader.py",
+          "line": 14,
+          "to": "monterey/paths.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-diagnostics",
+      "to": "monterey",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "monterey/diagnostics/report.py",
+          "line": 12,
+          "to": "monterey/ledger.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-diagnostics",
+      "to": "monterey-data",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "implicit": 1,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "monterey/diagnostics/compliance.py",
+          "line": 7,
+          "to": "monterey/data/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "monterey/diagnostics/compliance.py",
+          "line": 7,
+          "to": "monterey/data/research_data.py"
+        },
+        {
+          "file": "monterey/diagnostics/report.py",
+          "line": 10,
+          "to": "monterey/data/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-layers",
+      "to": "monterey",
+      "weight": 7,
+      "kinds": {
+        "eager": 7,
+        "static": 7
+      },
+      "evidence": [
+        {
+          "file": "monterey/layers/accounting.py",
+          "line": 12,
+          "to": "monterey/spec.py"
+        },
+        {
+          "file": "monterey/layers/construction.py",
+          "line": 10,
+          "to": "monterey/spec.py"
+        },
+        {
+          "file": "monterey/layers/execution.py",
+          "line": 11,
+          "to": "monterey/spec.py"
+        },
+        {
+          "file": "monterey/layers/overlay.py",
+          "line": 15,
+          "to": "monterey/spec.py"
+        },
+        {
+          "file": "monterey/layers/screen.py",
+          "line": 8,
+          "to": "monterey/spec.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-layers",
+      "to": "monterey-data",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "monterey/layers/overlay.py",
+          "line": 14,
+          "to": "monterey/data/__init__.py"
+        },
+        {
+          "file": "monterey/layers/screen.py",
+          "line": 7,
+          "to": "monterey/data/__init__.py"
+        },
+        {
+          "file": "monterey/layers/signals/registry.py",
+          "line": 16,
+          "to": "monterey/data/__init__.py"
+        },
+        {
+          "file": "monterey/layers/universe.py",
+          "line": 7,
+          "to": "monterey/data/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-layers",
+      "to": "monterey-legacy",
+      "weight": 18,
+      "kinds": {
+        "eager": 12,
+        "implicit": 12,
+        "lazy": 6,
+        "static": 18
+      },
+      "evidence": [
+        {
+          "file": "monterey/layers/construction.py",
+          "line": 9,
+          "to": "monterey/legacy/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "monterey/layers/construction.py",
+          "line": 9,
+          "to": "monterey/legacy/sleeves/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "monterey/layers/construction.py",
+          "line": 9,
+          "to": "monterey/legacy/sleeves/weighting.py"
+        },
+        {
+          "file": "monterey/layers/signals/brains.py",
+          "line": 9,
+          "to": "monterey/legacy/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "monterey/layers/signals/brains.py",
+          "line": 9,
+          "to": "monterey/legacy/sleeves/__init__.py",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "monterey-sim",
+      "to": "monterey",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 35,
+          "to": "monterey/ledger.py"
+        },
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 36,
+          "to": "monterey/spec.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-sim",
+      "to": "monterey-data",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 28,
+          "to": "monterey/data/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "monterey-sim",
+      "to": "monterey-layers",
+      "weight": 12,
+      "kinds": {
+        "eager": 12,
+        "implicit": 6,
+        "static": 12
+      },
+      "evidence": [
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 29,
+          "to": "monterey/layers/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 29,
+          "to": "monterey/layers/accounting.py"
+        },
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 30,
+          "to": "monterey/layers/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 30,
+          "to": "monterey/layers/construction.py"
+        },
+        {
+          "file": "monterey/sim/engine.py",
+          "line": 31,
+          "to": "monterey/layers/__init__.py",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "ops",
+      "to": "monterey",
+      "weight": 12,
+      "kinds": {
+        "conditional": 1,
+        "eager": 11,
+        "implicit": 8,
+        "lazy": 1,
+        "static": 12
+      },
+      "evidence": [
+        {
+          "file": "ops/fund.py",
+          "line": 16,
+          "to": "monterey/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "ops/fund.py",
+          "line": 17,
+          "to": "monterey/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "ops/fund.py",
+          "line": 18,
+          "to": "monterey/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "ops/fund.py",
+          "line": 18,
+          "to": "monterey/ledger.py"
+        },
+        {
+          "file": "ops/fund.py",
+          "line": 19,
+          "to": "monterey/__init__.py",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "ops",
+      "to": "monterey-data",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "ops/fund.py",
+          "line": 16,
+          "to": "monterey/data/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "ops",
+      "to": "monterey-diagnostics",
+      "weight": 3,
+      "kinds": {
+        "conditional": 2,
+        "eager": 1,
+        "implicit": 1,
+        "lazy": 2,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "ops/fund.py",
+          "line": 17,
+          "to": "monterey/diagnostics/__init__.py"
+        },
+        {
+          "file": "ops/health.py",
+          "line": 27,
+          "to": "monterey/diagnostics/__init__.py",
+          "lazy": true,
+          "conditional": true,
+          "implicit": true
+        },
+        {
+          "file": "ops/health.py",
+          "line": 27,
+          "to": "monterey/diagnostics/performance.py",
+          "lazy": true,
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "from": "ops",
+      "to": "monterey-sim",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "ops/fund.py",
+          "line": 20,
+          "to": "monterey/sim/__init__.py"
+        }
+      ]
+    },
+    {
+      "from": "research-sleeves",
+      "to": "monterey",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "implicit": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "Research/sleeves/__init__.py",
+          "line": 38,
+          "to": "monterey/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "Research/sleeves/__init__.py",
+          "line": 39,
+          "to": "monterey/__init__.py",
+          "implicit": true
+        }
+      ]
+    },
+    {
+      "from": "research-sleeves",
+      "to": "monterey-legacy",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "implicit": 2,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "Research/sleeves/__init__.py",
+          "line": 38,
+          "to": "monterey/legacy/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "Research/sleeves/__init__.py",
+          "line": 38,
+          "to": "monterey/legacy/sleeves/__init__.py"
+        },
+        {
+          "file": "Research/sleeves/__init__.py",
+          "line": 39,
+          "to": "monterey/legacy/__init__.py",
+          "implicit": true
+        },
+        {
+          "file": "Research/sleeves/__init__.py",
+          "line": 39,
+          "to": "monterey/legacy/sleeves/__init__.py"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 365,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

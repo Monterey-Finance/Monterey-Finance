@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "mode": "standalone",
+  "ir": null,
+  "map": null,
+  "run": {
+    "locale": "en",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node /Users/raoabdul/.agents/skills/archify/bin/archify.mjs start /Users/raoabdul/Documents/Development/Monterey-Finance --out /Users/raoabdul/Documents/Development/Monterey-Finance/.archify/code-analysis-fund-20261212-150925 --locale en --language py --baseline /Users/raoabdul/Documents/Development/Monterey-Finance/.archify/code-analysis-fund-20261212-150925/baseline.json --quality standard",
+      "shell": "POSIX sh"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [],
+    "boundaries": null
+  }
+}

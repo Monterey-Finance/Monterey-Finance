@@ -1,0 +1,1340 @@
+{
+  "verdict": "attention",
+  "counts": {
+    "findings": 56,
+    "error": 0,
+    "warning": 23,
+    "info": 33,
+    "accepted": 0,
+    "acceptedErrors": 0,
+    "offDiagram": null
+  },
+  "review": null,
+  "groups": [
+    {
+      "code": "complexity/function",
+      "severity": "warning",
+      "count": 41,
+      "ids": [
+        "COMP-89540e9bb7f8",
+        "COMP-8eb5957e55ce",
+        "COMP-ea69cb31244a",
+        "COMP-ade98036e261",
+        "COMP-9e0c49c1d6b2",
+        "COMP-b06c93100b9f",
+        "COMP-3b1f56792f28",
+        "COMP-3bf3216d97ff",
+        "COMP-e62cfc770ffe",
+        "COMP-549ed41e3267",
+        "COMP-48c355971cc0",
+        "COMP-d20d3d692ae7",
+        "COMP-1de7becaea2a",
+        "COMP-68829066e88e",
+        "COMP-373be5c69b28",
+        "COMP-6871e22b2bdf",
+        "COMP-64eebce03e0d",
+        "COMP-98eb4cba6a59",
+        "COMP-07bdc31eb88f",
+        "COMP-10d9f362a127",
+        "COMP-3dba6e9daf52",
+        "COMP-e8ad32700deb",
+        "COMP-6d8c5ca9c20b",
+        "COMP-c3c0eee2f017",
+        "COMP-fecf0b859cff",
+        "COMP-ba2132f81a3d",
+        "COMP-d6e7329a8d36",
+        "COMP-b4ecffb1c236",
+        "COMP-588e1913613d",
+        "COMP-7f83cdaa2887",
+        "COMP-9651d8ecb9bc",
+        "COMP-ab561b37cfab",
+        "COMP-0097510774a8",
+        "COMP-096bb7d02cdc",
+        "COMP-360cc99ad796",
+        "COMP-c35775c6c308",
+        "COMP-2a9c37520e17",
+        "COMP-c2eac2d531aa",
+        "COMP-da26d5dcc70f",
+        "COMP-dd7a12146fb4",
+        "COMP-8a3f9593f3fd"
+      ]
+    },
+    {
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "count": 7,
+      "ids": [
+        "COUP-ea0766af750c",
+        "COUP-76a8c80c2441",
+        "COUP-2cb59d94cd7a",
+        "COUP-37d7eb2088c3",
+        "COUP-5c629e617745",
+        "COUP-f2204076b83c",
+        "COUP-332640db7da4"
+      ]
+    },
+    {
+      "code": "coupling/cycle",
+      "severity": "warning",
+      "count": 1,
+      "ids": [
+        "COUP-2c730bd6c273"
+      ]
+    },
+    {
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "count": 7,
+      "ids": [
+        "COUP-1490ed940fd0",
+        "COUP-adac9cd8eca6",
+        "COUP-43e47971d48f",
+        "COUP-160451300f26",
+        "COUP-2b459db07653",
+        "COUP-abe8310c54c6",
+        "COUP-098b5a263e9b"
+      ]
+    }
+  ],
+  "priorities": [
+    "COUP-2c730bd6c273",
+    "COMP-89540e9bb7f8",
+    "COUP-ea0766af750c"
+  ],
+  "investigation": {
+    "leads": [
+      {
+        "id": "COUP-2c730bd6c273",
+        "code": "coupling/cycle",
+        "severity": "warning",
+        "message": "6 modules form a package-level dependency component containing deferred, conditional, or type-only edges: monterey → monterey/data → monterey. This grouping does not establish initialization behavior; it may also contain module-scope subcycles.",
+        "where": "monterey/__main__.py:56",
+        "symbol": null,
+        "impact": {
+          "modules": 6,
+          "size": 0,
+          "fanIn": 20,
+          "files": 62
+        }
+      },
+      {
+        "id": "COMP-89540e9bb7f8",
+        "code": "complexity/function",
+        "severity": "warning",
+        "message": "Simulator.step in monterey/sim/engine.py has cyclomatic complexity 101 (212 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+        "where": "monterey/sim/engine.py:116",
+        "symbol": "Simulator.step",
+        "impact": {
+          "modules": 1,
+          "size": 101,
+          "fanIn": 2,
+          "files": 2
+        }
+      },
+      {
+        "id": "COUP-ea0766af750c",
+        "code": "coupling/concentration",
+        "severity": "warning",
+        "message": "monterey: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+        "where": "module monterey",
+        "symbol": null,
+        "impact": {
+          "modules": 1,
+          "size": 0,
+          "fanIn": 7,
+          "files": 7
+        }
+      }
+    ],
+    "architecture": {
+      "modules": 9,
+      "edges": 22,
+      "hotspots": [
+        {
+          "id": "ops",
+          "path": "ops",
+          "files": 34,
+          "loc": 3994,
+          "fanIn": 2,
+          "fanOut": 4,
+          "instability": 0.667,
+          "entry": [
+            "ops/__init__.py",
+            "ops/fund.py",
+            "ops/health.py"
+          ],
+          "readingWeight": 10324.34
+        },
+        {
+          "id": "monterey-legacy",
+          "path": "monterey/legacy",
+          "files": 18,
+          "loc": 3234,
+          "fanIn": 2,
+          "fanOut": 0,
+          "instability": 0,
+          "entry": [
+            "monterey/legacy/__init__.py",
+            "monterey/legacy/sleeves/__init__.py",
+            "monterey/legacy/sleeves/compliance.py"
+          ],
+          "readingWeight": 8359.769
+        },
+        {
+          "id": "monterey",
+          "path": "monterey",
+          "files": 7,
+          "loc": 1186,
+          "fanIn": 7,
+          "fanOut": 4,
+          "instability": 0.364,
+          "entry": [
+            "monterey/__init__.py",
+            "monterey/spec.py",
+            "monterey/ledger.py"
+          ],
+          "readingWeight": 4744
+        },
+        {
+          "id": "monterey-data",
+          "path": "monterey/data",
+          "files": 3,
+          "loc": 607,
+          "fanIn": 5,
+          "fanOut": 1,
+          "instability": 0.167,
+          "entry": [
+            "monterey/data/__init__.py",
+            "monterey/data/research_data.py",
+            "monterey/data/loader.py"
+          ],
+          "readingWeight": 2176.072
+        },
+        {
+          "id": "monterey-diagnostics",
+          "path": "monterey/diagnostics",
+          "files": 6,
+          "loc": 662,
+          "fanIn": 3,
+          "fanOut": 2,
+          "instability": 0.4,
+          "entry": [
+            "monterey/diagnostics/__init__.py",
+            "monterey/diagnostics/performance.py",
+            "monterey/diagnostics/attribution.py"
+          ],
+          "readingWeight": 1986
+        }
+      ],
+      "hotspotRanking": "Connected modules ordered by loc * (1 + log2(1 + fanIn)), then fanIn, fanOut and id. A bounded reading order, not inferred business importance, defect severity or refactoring advice.",
+      "strongestEdges": [
+        {
+          "from": "monterey-layers",
+          "to": "monterey-legacy",
+          "weight": 18,
+          "sample": "monterey/layers/construction.py:9"
+        },
+        {
+          "from": "monterey-sim",
+          "to": "monterey-layers",
+          "weight": 12,
+          "sample": "monterey/sim/engine.py:29"
+        },
+        {
+          "from": "ops",
+          "to": "monterey",
+          "weight": 12,
+          "sample": "ops/fund.py:16"
+        },
+        {
+          "from": "desk",
+          "to": "monterey",
+          "weight": 7,
+          "sample": "desk/app.py:681"
+        },
+        {
+          "from": "monterey",
+          "to": "monterey-diagnostics",
+          "weight": 7,
+          "sample": "monterey/__main__.py:57"
+        }
+      ],
+      "structuralSignals": [
+        {
+          "id": "COUP-76a8c80c2441",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "monterey/data: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module monterey-data",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 5,
+            "files": 3
+          }
+        },
+        {
+          "id": "COUP-1490ed940fd0",
+          "code": "coupling/internal-leak",
+          "severity": "info",
+          "message": "monterey has an entry point (monterey/__init__.py), but 18 imports from 6 modules reach 3 of its internal files directly.",
+          "where": "desk/app.py:681",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 7,
+            "files": 7
+          }
+        },
+        {
+          "id": "COUP-2cb59d94cd7a",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "monterey/diagnostics: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module monterey-diagnostics",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 3,
+            "files": 6
+          }
+        },
+        {
+          "id": "COUP-37d7eb2088c3",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "ops: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module ops",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 2,
+            "files": 34
+          }
+        },
+        {
+          "id": "COUP-5c629e617745",
+          "code": "coupling/concentration",
+          "severity": "warning",
+          "message": "monterey/sim: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+          "where": "module monterey-sim",
+          "impact": {
+            "modules": 1,
+            "size": 0,
+            "fanIn": 2,
+            "files": 2
+          }
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "COUP-2c730bd6c273",
+      "code": "coupling/cycle",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey",
+        "monterey-data",
+        "monterey-diagnostics",
+        "monterey-layers",
+        "monterey-sim",
+        "ops"
+      ],
+      "impact": {
+        "modules": 6,
+        "size": 0,
+        "fanIn": 20,
+        "files": 62
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-89540e9bb7f8",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-sim"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 101,
+        "fanIn": 2,
+        "files": 2
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-8eb5957e55ce",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 49,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-ea69cb31244a",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-diagnostics"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 44,
+        "fanIn": 3,
+        "files": 6
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-ade98036e261",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 39,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-9e0c49c1d6b2",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 37,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-b06c93100b9f",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 34,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-3b1f56792f28",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 33,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-3bf3216d97ff",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 32,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-e62cfc770ffe",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 32,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-549ed41e3267",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 31,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-48c355971cc0",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 31,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-d20d3d692ae7",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 29,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-1de7becaea2a",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 28,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-68829066e88e",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 26,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-373be5c69b28",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-layers"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 26,
+        "fanIn": 1,
+        "files": 10
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-6871e22b2bdf",
+      "code": "complexity/function",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 25,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-ea0766af750c",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 7,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-76a8c80c2441",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-data"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 5,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-2cb59d94cd7a",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-diagnostics"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 3,
+        "files": 6
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-37d7eb2088c3",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-5c629e617745",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-sim"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 2
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-f2204076b83c",
+      "code": "coupling/concentration",
+      "severity": "warning",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-layers"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 1,
+        "files": 10
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-64eebce03e0d",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 24,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-98eb4cba6a59",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 24,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-07bdc31eb88f",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-layers"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 24,
+        "fanIn": 1,
+        "files": 10
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-10d9f362a127",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 23,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-3dba6e9daf52",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 23,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-e8ad32700deb",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 22,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-6d8c5ca9c20b",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 22,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-c3c0eee2f017",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 21,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-fecf0b859cff",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 20,
+        "fanIn": 7,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-ba2132f81a3d",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-data"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 20,
+        "fanIn": 5,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-d6e7329a8d36",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 20,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-b4ecffb1c236",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 19,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-588e1913613d",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 19,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-7f83cdaa2887",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 18,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-9651d8ecb9bc",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 18,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-ab561b37cfab",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 18,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-0097510774a8",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 18,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-096bb7d02cdc",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-data"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 17,
+        "fanIn": 5,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-360cc99ad796",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 17,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-c35775c6c308",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 17,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-2a9c37520e17",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 16,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-c2eac2d531aa",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 16,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-da26d5dcc70f",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 15,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-dd7a12146fb4",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 15,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COMP-8a3f9593f3fd",
+      "code": "complexity/function",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "desk"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 1,
+        "fanIn": 0,
+        "files": 4
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-1490ed940fd0",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 7,
+        "files": 7
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-adac9cd8eca6",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-data"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 5,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-43e47971d48f",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-diagnostics"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 3,
+        "files": 6
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-160451300f26",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ops"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 34
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-2b459db07653",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-332640db7da4",
+      "code": "coupling/concentration",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-legacy"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 18
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-abe8310c54c6",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-sim"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 2
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-098b5a263e9b",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "monterey-layers"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 1,
+        "files": 10
+      },
+      "relatedIds": [],
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "files": {
+      "analyzed": 85,
+      "excludedByRole": 16,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/target/**/*.java",
+        "**/coverage/**",
+        "**/*.d.ts",
+        "**/venv/**",
+        "**/venv-*/**",
+        "**/.venv/**",
+        "**/site-packages/**",
+        "**/__pycache__/**",
+        "**/.pytest_cache/**",
+        "**/.git/**",
+        "**/_archive/**"
+      ],
+      "parseErrors": []
+    },
+    "otherLanguages": [],
+    "unresolved": {
+      "external": 365,
+      "outside": 0,
+      "unknown": 0,
+      "opaque": 0
+    },
+    "rules": {
+      "run": [
+        "coupling/import-cycle",
+        "coupling/cycle",
+        "coupling/hub",
+        "coupling/concentration",
+        "coupling/internal-leak",
+        "complexity/function"
+      ],
+      "suppressed": []
+    },
+    "unmappedModules": [],
+    "boundaries": null,
+    "duplicates": null
+  }
+}

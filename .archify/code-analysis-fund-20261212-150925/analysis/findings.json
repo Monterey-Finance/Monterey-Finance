@@ -1,0 +1,3507 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "a1369e8df8efb4cafd2c79d7e95e23a5292e990b",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/Monterey-Finance/Monterey-Finance.git",
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "snapshotId": "f1c085840893b23288e0f9561000fbfd41a056361a967bdbc27b30be97b64303"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 23,
+    "info": 33,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "py",
+    "adapter": "pyright-parser@1.1.414/python-3.14",
+    "adapterRevision": 17,
+    "configDigest": "6352ac7c60ad60d648d6bc7c05bf1960a6db7ad20370d972b422f9e8c9d446a2",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "coverage": {
+      "files": 85,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "COMP-c35775c6c308",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "CompareView.render in desk/app.py has cyclomatic complexity 17 (15 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "CompareView.render",
+        "line": 358,
+        "endLine": 372
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 17,
+        "nesting": 1,
+        "deepestLine": 361,
+        "length": 15
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          358,
+          372
+        ],
+        "sha256": "bf9aad1f3eb89b6c2c0c4b2fe55840bbc0b2f0f19054f14d5372964db82ac502"
+      }
+    },
+    {
+      "id": "COMP-48c355971cc0",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "DeskApp._fill_ledger in desk/app.py has cyclomatic complexity 31 (56 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "DeskApp._fill_ledger",
+        "line": 895,
+        "endLine": 950
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 31,
+        "nesting": 2,
+        "deepestLine": 915,
+        "length": 56
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          895,
+          950
+        ],
+        "sha256": "79d1f47566dfee33c963d6901e4532e1802250221a8d95c7c552d0d2d47f7eea"
+      }
+    },
+    {
+      "id": "COMP-d20d3d692ae7",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "DeskApp._fill_orders in desk/app.py has cyclomatic complexity 29 (82 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "DeskApp._fill_orders",
+        "line": 812,
+        "endLine": 893
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 29,
+        "nesting": 2,
+        "deepestLine": 835,
+        "length": 82
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          812,
+          893
+        ],
+        "sha256": "a0af79ac74c9160a422323ba60f904459da6d0e4759fd129352c88f5af78b001"
+      }
+    },
+    {
+      "id": "COMP-9e0c49c1d6b2",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "DeskApp._fill_system in desk/app.py has cyclomatic complexity 37 (75 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "DeskApp._fill_system",
+        "line": 952,
+        "endLine": 1026
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 37,
+        "nesting": 2,
+        "deepestLine": 978,
+        "length": 75
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          952,
+          1026
+        ],
+        "sha256": "494173ed52c9da45d75be21b0b1eb0ea31708120ec4b42fdb5413abf91662445"
+      }
+    },
+    {
+      "id": "COMP-8a3f9593f3fd",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "DeskApp.compose in desk/app.py has nesting depth 5 (50 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "DeskApp.compose",
+        "line": 600,
+        "endLine": 649
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 1,
+        "nesting": 5,
+        "deepestLine": 606,
+        "length": 50
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          600,
+          649
+        ],
+        "sha256": "cf8fc55d4159862be78efc0c0b03777e4e28b3a40ba38145b7a7eefe275877b3"
+      }
+    },
+    {
+      "id": "COMP-588e1913613d",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "DiagnosticsView.render in desk/app.py has cyclomatic complexity 19 (40 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "DiagnosticsView.render",
+        "line": 313,
+        "endLine": 352
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 19,
+        "nesting": 1,
+        "deepestLine": 316,
+        "length": 40
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          313,
+          352
+        ],
+        "sha256": "91ba211f866295fbc14d3a8638afcb02f11150bae9e82d6e60d5f8171af3fee3"
+      }
+    },
+    {
+      "id": "COMP-3bf3216d97ff",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "Performance.render in desk/app.py has cyclomatic complexity 32 (113 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "Performance.render",
+        "line": 109,
+        "endLine": 221
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 32,
+        "nesting": 1,
+        "deepestLine": 111,
+        "length": 113
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          109,
+          221
+        ],
+        "sha256": "55780b777ec52809fa8f839704dfd9af2336c3145844287c99c882a8e92ba2a6"
+      }
+    },
+    {
+      "id": "COMP-dd7a12146fb4",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "Tape.render in desk/app.py has cyclomatic complexity 15 (50 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "Tape.render",
+        "line": 378,
+        "endLine": 427
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 15,
+        "nesting": 1,
+        "deepestLine": 381,
+        "length": 50
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          378,
+          427
+        ],
+        "sha256": "3804ba74d730767d04a81f7104b7ddc551536723bbcb495e2b9730dd9b835195"
+      }
+    },
+    {
+      "id": "COMP-d6e7329a8d36",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "_session_box in desk/app.py has cyclomatic complexity 20 (52 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/app.py",
+        "function": "_session_box",
+        "line": 240,
+        "endLine": 291
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 20,
+        "nesting": 1,
+        "deepestLine": 276,
+        "length": 52
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py"
+        ],
+        "lines": [
+          240,
+          291
+        ],
+        "sha256": "a293f7c451728cc64ec51d988db0893364082449d7ce1fd3b97289ba2e8ce466"
+      }
+    },
+    {
+      "id": "COMP-1de7becaea2a",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "_holdings in desk/model.py has cyclomatic complexity 28 (55 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/model.py",
+        "function": "_holdings",
+        "line": 310,
+        "endLine": 364
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 28,
+        "nesting": 3,
+        "deepestLine": 321,
+        "length": 55
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py"
+        ],
+        "lines": [
+          310,
+          364
+        ],
+        "sha256": "0aa9050507376a600120c1b9eec84509d8e6127870d2b1d6d0822a73b0f68169"
+      }
+    },
+    {
+      "id": "COMP-0097510774a8",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "_holdings_from_positions in desk/model.py has cyclomatic complexity 18 (33 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/model.py",
+        "function": "_holdings_from_positions",
+        "line": 186,
+        "endLine": 218
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 18,
+        "nesting": 2,
+        "deepestLine": 193,
+        "length": 33
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py"
+        ],
+        "lines": [
+          186,
+          218
+        ],
+        "sha256": "c867bd9db6e0c81a935745e978af42572c897079c5b8c7fbd108638f7ac86b19"
+      }
+    },
+    {
+      "id": "COMP-e62cfc770ffe",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "_load_ops_desk in desk/model.py has cyclomatic complexity 32 (60 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/model.py",
+        "function": "_load_ops_desk",
+        "line": 248,
+        "endLine": 307
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 32,
+        "nesting": 2,
+        "deepestLine": 286,
+        "length": 60
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py"
+        ],
+        "lines": [
+          248,
+          307
+        ],
+        "sha256": "71a99c90030631f2011069dab42b363043dd9dec0742696d13561fc69361abb1"
+      }
+    },
+    {
+      "id": "COMP-3b1f56792f28",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "_sessions in desk/model.py has cyclomatic complexity 33 (56 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/model.py",
+        "function": "_sessions",
+        "line": 471,
+        "endLine": 526
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 33,
+        "nesting": 3,
+        "deepestLine": 481,
+        "length": 56
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py"
+        ],
+        "lines": [
+          471,
+          526
+        ],
+        "sha256": "c806531d7a74dfdfef5eb716c3d523ceb1254a9c1f57ad1ab733d7262ac0d54b"
+      }
+    },
+    {
+      "id": "COMP-ade98036e261",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "load_desk_from_ledger in desk/model.py has cyclomatic complexity 39 (80 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "desk/model.py",
+        "function": "load_desk_from_ledger",
+        "line": 104,
+        "endLine": 183
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 39,
+        "nesting": 1,
+        "deepestLine": 109,
+        "length": 80
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py"
+        ],
+        "lines": [
+          104,
+          183
+        ],
+        "sha256": "049990d422dcc852ac97cb55cf50d6fe7bc52d4f07277ad5aecab21561798bbb"
+      }
+    },
+    {
+      "id": "COMP-096bb7d02cdc",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "from_frames in monterey/data/loader.py has cyclomatic complexity 17 (40 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/data/loader.py",
+        "function": "from_frames",
+        "line": 233,
+        "endLine": 272
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 17,
+        "nesting": 2,
+        "deepestLine": 251,
+        "length": 40
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/data/loader.py"
+        ],
+        "lines": [
+          233,
+          272
+        ],
+        "sha256": "8171780e194b4daa1f26f3778b787ff78a51741b7ef92cc2e07bdf448d93b4b4"
+      }
+    },
+    {
+      "id": "COMP-ba2132f81a3d",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "load_research_data in monterey/data/loader.py has cyclomatic complexity 20 (104 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/data/loader.py",
+        "function": "load_research_data",
+        "line": 20,
+        "endLine": 123
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 20,
+        "nesting": 2,
+        "deepestLine": 64,
+        "length": 104
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/data/loader.py"
+        ],
+        "lines": [
+          20,
+          123
+        ],
+        "sha256": "53abc307ae4c5690ad887f9d6abc3ffedf497f44d9169d2316b18cbf1567df67"
+      }
+    },
+    {
+      "id": "COMP-ea69cb31244a",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "write_audit in monterey/diagnostics/report.py has cyclomatic complexity 44 (149 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/diagnostics/report.py",
+        "function": "write_audit",
+        "line": 126,
+        "endLine": 274
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 44,
+        "nesting": 2,
+        "deepestLine": 167,
+        "length": 149
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/diagnostics/report.py"
+        ],
+        "lines": [
+          126,
+          274
+        ],
+        "sha256": "57e4f0a5d387d331c6e2bcdaa017e41ad82e3d269aa7bb6eaff5c3ccf64c834a"
+      }
+    },
+    {
+      "id": "COMP-07bdc31eb88f",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "apply_sector_floors in monterey/layers/construction.py has cyclomatic complexity 24 (65 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/layers/construction.py",
+        "function": "apply_sector_floors",
+        "line": 83,
+        "endLine": 147
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 24,
+        "nesting": 3,
+        "deepestLine": 110,
+        "length": 65
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/layers/construction.py"
+        ],
+        "lines": [
+          83,
+          147
+        ],
+        "sha256": "2e1320deef0d716c493bf7c39bed3b65a7c79e459d512587275f3c7a272a39b9"
+      }
+    },
+    {
+      "id": "COMP-373be5c69b28",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "plan_orders in monterey/layers/execution.py has cyclomatic complexity 26 (75 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/layers/execution.py",
+        "function": "plan_orders",
+        "line": 29,
+        "endLine": 103
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 26,
+        "nesting": 3,
+        "deepestLine": 57,
+        "length": 75
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/layers/execution.py"
+        ],
+        "lines": [
+          29,
+          103
+        ],
+        "sha256": "dcdad2a6c48239a23f73486a1cb7e3bda9e88ca199fbffc4774db9499f989480"
+      }
+    },
+    {
+      "id": "COMP-68829066e88e",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "run_weight_schedule in monterey/legacy/sleeves/backtest.py has cyclomatic complexity 26 (101 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/backtest.py",
+        "function": "run_weight_schedule",
+        "line": 20,
+        "endLine": 120
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 26,
+        "nesting": 5,
+        "deepestLine": 78,
+        "length": 101
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/backtest.py"
+        ],
+        "lines": [
+          20,
+          120
+        ],
+        "sha256": "a19b4732d356456d90424c98fcdf312a51254e5b15478ffb849c3d633f4a9b01"
+      }
+    },
+    {
+      "id": "COMP-c2eac2d531aa",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "SleeveBook.run in monterey/legacy/sleeves/book.py has cyclomatic complexity 16 (76 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/book.py",
+        "function": "SleeveBook.run",
+        "line": 79,
+        "endLine": 154
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 16,
+        "nesting": 1,
+        "deepestLine": 91,
+        "length": 76
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/book.py"
+        ],
+        "lines": [
+          79,
+          154
+        ],
+        "sha256": "9478bdfebb7c4aa1caf934879dbc28edda114a24a00ffd85f77ebefb1d854f2f"
+      }
+    },
+    {
+      "id": "COMP-ab561b37cfab",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "apply_breach_exits in monterey/legacy/sleeves/exits.py has cyclomatic complexity 18 (38 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/exits.py",
+        "function": "apply_breach_exits",
+        "line": 386,
+        "endLine": 423
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 18,
+        "nesting": 2,
+        "deepestLine": 406,
+        "length": 38
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/exits.py"
+        ],
+        "lines": [
+          386,
+          423
+        ],
+        "sha256": "c2b4f4888b86827d66378438d90aca180fdfd5312e900b8571973e848d40ebf6"
+      }
+    },
+    {
+      "id": "COMP-8eb5957e55ce",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "detect_breaches in monterey/legacy/sleeves/exits.py has cyclomatic complexity 49 and nesting depth 7 (174 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/exits.py",
+        "function": "detect_breaches",
+        "line": 199,
+        "endLine": 372
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 49,
+        "nesting": 7,
+        "deepestLine": 349,
+        "length": 174
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/exits.py"
+        ],
+        "lines": [
+          199,
+          372
+        ],
+        "sha256": "049ae762087cd17432ade1efbbc4dc521d545b9a6908fda27ccde41028b1b09f"
+      }
+    },
+    {
+      "id": "COMP-b06c93100b9f",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "fetch_earnings_history in monterey/legacy/sleeves/fundamentals.py has cyclomatic complexity 34 (89 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/fundamentals.py",
+        "function": "fetch_earnings_history",
+        "line": 199,
+        "endLine": 287
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 34,
+        "nesting": 4,
+        "deepestLine": 242,
+        "length": 89
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/fundamentals.py"
+        ],
+        "lines": [
+          199,
+          287
+        ],
+        "sha256": "4f0a4ec5128af4315f9ac5e00b53221a50c78292c8caab6926c4472c8c91feed"
+      }
+    },
+    {
+      "id": "COMP-6d8c5ca9c20b",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "apply_purification in monterey/legacy/sleeves/purify.py has cyclomatic complexity 22 (60 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/purify.py",
+        "function": "apply_purification",
+        "line": 223,
+        "endLine": 282
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 22,
+        "nesting": 4,
+        "deepestLine": 262,
+        "length": 60
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/purify.py"
+        ],
+        "lines": [
+          223,
+          282
+        ],
+        "sha256": "1b1330763876b82e81dbfc9dc9de18e0a9136fb58beb306abf0217e100412c6c"
+      }
+    },
+    {
+      "id": "COMP-2a9c37520e17",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "held_dividends in monterey/legacy/sleeves/purify.py has cyclomatic complexity 16 (57 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/purify.py",
+        "function": "held_dividends",
+        "line": 146,
+        "endLine": 202
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 16,
+        "nesting": 3,
+        "deepestLine": 178,
+        "length": 57
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/purify.py"
+        ],
+        "lines": [
+          146,
+          202
+        ],
+        "sha256": "870d9302cbae933e10d44a1cb5ba344bb24a1e1bced9f2d2719891a09069a0e2"
+      }
+    },
+    {
+      "id": "COMP-c3c0eee2f017",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "select_high_beta in monterey/legacy/sleeves/select.py has cyclomatic complexity 21 (64 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/select.py",
+        "function": "select_high_beta",
+        "line": 201,
+        "endLine": 264
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 21,
+        "nesting": 2,
+        "deepestLine": 221,
+        "length": 64
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/select.py"
+        ],
+        "lines": [
+          201,
+          264
+        ],
+        "sha256": "bd939846622adff4565ec7c128acd7220323f4c1667fe7172b1540cf455c6a78"
+      }
+    },
+    {
+      "id": "COMP-da26d5dcc70f",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "select_sue in monterey/legacy/sleeves/select.py has cyclomatic complexity 15 (54 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/legacy/sleeves/select.py",
+        "function": "select_sue",
+        "line": 267,
+        "endLine": 320
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 15,
+        "nesting": 1,
+        "deepestLine": 288,
+        "length": 54
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/sleeves/select.py"
+        ],
+        "lines": [
+          267,
+          320
+        ],
+        "sha256": "384598f96e5b760b52d5eada56f0f23f80596fcbaed2337b03ea7ebdc3fe481c"
+      }
+    },
+    {
+      "id": "COMP-89540e9bb7f8",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "Simulator.step in monterey/sim/engine.py has cyclomatic complexity 101 (212 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/sim/engine.py",
+        "function": "Simulator.step",
+        "line": 116,
+        "endLine": 327
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 101,
+        "nesting": 3,
+        "deepestLine": 144,
+        "length": 212
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/sim/engine.py"
+        ],
+        "lines": [
+          116,
+          327
+        ],
+        "sha256": "e109bd5f0af8db6e5e1e6bab5e5db2f5c2e9e77dcb83d9af6993eb172bd698b8"
+      }
+    },
+    {
+      "id": "COMP-fecf0b859cff",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "BookSpec.summary in monterey/spec.py has cyclomatic complexity 20 (41 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "monterey/spec.py",
+        "function": "BookSpec.summary",
+        "line": 190,
+        "endLine": 230
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 20,
+        "nesting": 2,
+        "deepestLine": 196,
+        "length": 41
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/spec.py"
+        ],
+        "lines": [
+          190,
+          230
+        ],
+        "sha256": "5730552a8784e8dd673c6ef7edd2fc06653e9626ff2d84ed814d75228f00f4ce"
+      }
+    },
+    {
+      "id": "COMP-b4ecffb1c236",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "PaperAccount.from_dict in ops/account.py has cyclomatic complexity 19 (19 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/account.py",
+        "function": "PaperAccount.from_dict",
+        "line": 54,
+        "endLine": 72
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 19,
+        "nesting": 0,
+        "deepestLine": 54,
+        "length": 19
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/account.py"
+        ],
+        "lines": [
+          54,
+          72
+        ],
+        "sha256": "0b108042caac95e654072e5d7f24b47db6176eeda8c815a3bcd8bb447bd333e5"
+      }
+    },
+    {
+      "id": "COMP-9651d8ecb9bc",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "move_cash in ops/cash.py has cyclomatic complexity 18 (74 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/cash.py",
+        "function": "move_cash",
+        "line": 54,
+        "endLine": 127
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 18,
+        "nesting": 1,
+        "deepestLine": 67,
+        "length": 74
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/cash.py"
+        ],
+        "lines": [
+          54,
+          127
+        ],
+        "sha256": "5dd546005f1b9840e6f1be158cc8054d209ef8f1facf9bf89a2737bd52b2f594"
+      }
+    },
+    {
+      "id": "COMP-64eebce03e0d",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "run_live_session in ops/fund.py has cyclomatic complexity 24 (81 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/fund.py",
+        "function": "run_live_session",
+        "line": 99,
+        "endLine": 179
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 24,
+        "nesting": 2,
+        "deepestLine": 128,
+        "length": 81
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/fund.py"
+        ],
+        "lines": [
+          99,
+          179
+        ],
+        "sha256": "393ca75fabd12f1f854712a224c95138e76da95cc651f53041840d6d1b022027"
+      }
+    },
+    {
+      "id": "COMP-98eb4cba6a59",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "health_report in ops/health.py has cyclomatic complexity 24 (78 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/health.py",
+        "function": "health_report",
+        "line": 16,
+        "endLine": 93
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 24,
+        "nesting": 3,
+        "deepestLine": 43,
+        "length": 78
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/health.py"
+        ],
+        "lines": [
+          16,
+          93
+        ],
+        "sha256": "bc7eceea7e2c6e6f158fe965b0b6e45fff7d9022e11fbbb0e67a66e1637ccbc2"
+      }
+    },
+    {
+      "id": "COMP-10d9f362a127",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "build_orders in ops/oms.py has cyclomatic complexity 23 (70 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/oms.py",
+        "function": "build_orders",
+        "line": 58,
+        "endLine": 127
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 23,
+        "nesting": 3,
+        "deepestLine": 79,
+        "length": 70
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/oms.py"
+        ],
+        "lines": [
+          58,
+          127
+        ],
+        "sha256": "077c2180b4caf3a0e6e28317feb03a54d02edcfdb8f0112c13e9b9d447ba2b45"
+      }
+    },
+    {
+      "id": "COMP-e8ad32700deb",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "run_paper_day in ops/pipeline.py has cyclomatic complexity 22 (95 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/pipeline.py",
+        "function": "run_paper_day",
+        "line": 32,
+        "endLine": 126
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 22,
+        "nesting": 2,
+        "deepestLine": 76,
+        "length": 95
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/pipeline.py"
+        ],
+        "lines": [
+          32,
+          126
+        ],
+        "sha256": "2ac0221fce261ae7ff10499991b202937bc2c0d5fa672e697740c16fa98b450c"
+      }
+    },
+    {
+      "id": "COMP-360cc99ad796",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "post_entries in ops/purify_ledger.py has cyclomatic complexity 17 (41 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/purify_ledger.py",
+        "function": "post_entries",
+        "line": 92,
+        "endLine": 132
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 17,
+        "nesting": 3,
+        "deepestLine": 108,
+        "length": 41
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/purify_ledger.py"
+        ],
+        "lines": [
+          92,
+          132
+        ],
+        "sha256": "389fdd9403d4211c5c694fa12e8d8b3fcc413d5aa4c6f67412246dc05b492170"
+      }
+    },
+    {
+      "id": "COMP-7f83cdaa2887",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "post_ledger in ops/purify_ledger.py has cyclomatic complexity 18 (37 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/purify_ledger.py",
+        "function": "post_ledger",
+        "line": 135,
+        "endLine": 171
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 18,
+        "nesting": 3,
+        "deepestLine": 155,
+        "length": 37
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/purify_ledger.py"
+        ],
+        "lines": [
+          135,
+          171
+        ],
+        "sha256": "a8f5d20a9df97368cc8e8abbb42462ddf6963b0be95442340d4834a15045a2d0"
+      }
+    },
+    {
+      "id": "COMP-6871e22b2bdf",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "_record_operations in ops/session.py has cyclomatic complexity 25 (91 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/session.py",
+        "function": "_record_operations",
+        "line": 253,
+        "endLine": 343
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 25,
+        "nesting": 2,
+        "deepestLine": 258,
+        "length": 91
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/session.py"
+        ],
+        "lines": [
+          253,
+          343
+        ],
+        "sha256": "143f00a94c23ccbbd4088c64a594b203b4583010f640db9d3514a5d447df7fc8"
+      }
+    },
+    {
+      "id": "COMP-549ed41e3267",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "run_session in ops/session.py has cyclomatic complexity 31 (183 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/session.py",
+        "function": "run_session",
+        "line": 48,
+        "endLine": 230
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 25,
+          "nesting": 6
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 31,
+        "nesting": 3,
+        "deepestLine": 124,
+        "length": 183
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/session.py"
+        ],
+        "lines": [
+          48,
+          230
+        ],
+        "sha256": "05b9bc88e8ce6b42cff3078ca06c2a8ad6d2347e072135b3b4cbacdaf2a98498"
+      }
+    },
+    {
+      "id": "COMP-3dba6e9daf52",
+      "code": "complexity/function",
+      "dimension": "complexity",
+      "severity": "info",
+      "confidence": 1,
+      "message": "run_alpaca_day in ops/venues.py has cyclomatic complexity 23 (105 lines). More independent paths make it harder to read and to test fully; this is a maintenance signal, not a defect.",
+      "subject": {
+        "file": "ops/venues.py",
+        "function": "run_alpaca_day",
+        "line": 27,
+        "endLine": 131
+      },
+      "evidence": {
+        "threshold": {
+          "complexity": 15,
+          "nesting": 5
+        },
+        "thresholds": {
+          "info": {
+            "complexity": 15,
+            "nesting": 5
+          },
+          "warning": {
+            "complexity": 25,
+            "nesting": 6
+          }
+        },
+        "complexity": 23,
+        "nesting": 2,
+        "deepestLine": 78,
+        "length": 105
+      },
+      "supportedFixes": [
+        "start at the deepest nested block: extract it into a named helper with its own tests",
+        "replace long if/elif chains on one value with a lookup table or dispatch",
+        "return early for edge cases so the main path is not nested",
+        "if the branching is inherent, raise the threshold in the analysis config rather than splitting artificially"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/venues.py"
+        ],
+        "lines": [
+          27,
+          131
+        ],
+        "sha256": "0567a4787a69364ffc58c360056fe0310624cc01939b8a47c3129a597b88ea2f"
+      }
+    },
+    {
+      "id": "COUP-ea0766af750c",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "monterey: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "monterey"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 7,
+          "dependencies": 4,
+          "modules": 8,
+          "share": 0.88,
+          "sample": [
+            "desk",
+            "monterey-data",
+            "monterey-diagnostics",
+            "monterey-layers",
+            "monterey-sim",
+            "ops",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/__init__.py",
+          "monterey/__main__.py",
+          "monterey/ledger.py",
+          "monterey/paths.py",
+          "monterey/research.py",
+          "monterey/spec.py",
+          "monterey/sprints.py"
+        ],
+        "sha256": "559ce3b9d7065099ef5c8c8f5ce57b82a7dc5bf1c807e67d144596c82ea9985e"
+      }
+    },
+    {
+      "id": "COUP-76a8c80c2441",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "monterey/data: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "monterey-data"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 5,
+          "dependencies": 1,
+          "modules": 8,
+          "share": 0.88,
+          "sample": [
+            "desk",
+            "monterey",
+            "monterey-diagnostics",
+            "monterey-layers",
+            "monterey-sim",
+            "ops",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/data/__init__.py",
+          "monterey/data/loader.py",
+          "monterey/data/research_data.py"
+        ],
+        "sha256": "6e153892ffa659a287816c4cd624674035a2df848a17eea52d9345f4f399577f"
+      }
+    },
+    {
+      "id": "COUP-2cb59d94cd7a",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "monterey/diagnostics: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "monterey-diagnostics"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 3,
+          "dependencies": 2,
+          "modules": 8,
+          "share": 0.88,
+          "sample": [
+            "desk",
+            "monterey",
+            "monterey-data",
+            "monterey-layers",
+            "monterey-sim",
+            "ops",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/diagnostics/__init__.py",
+          "monterey/diagnostics/attribution.py",
+          "monterey/diagnostics/compliance.py",
+          "monterey/diagnostics/exposure.py",
+          "monterey/diagnostics/performance.py",
+          "monterey/diagnostics/report.py"
+        ],
+        "sha256": "750872007edd44ede1415309c26ff32e19419599a1d78c918da6eb67fe460139"
+      }
+    },
+    {
+      "id": "COUP-f2204076b83c",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "monterey/layers: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "monterey-layers"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 1,
+          "dependencies": 3,
+          "modules": 8,
+          "share": 0.88,
+          "sample": [
+            "desk",
+            "monterey",
+            "monterey-data",
+            "monterey-diagnostics",
+            "monterey-sim",
+            "ops",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/layers/__init__.py",
+          "monterey/layers/accounting.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/execution.py",
+          "monterey/layers/overlay.py",
+          "monterey/layers/screen.py",
+          "monterey/layers/signals/__init__.py",
+          "monterey/layers/signals/brains.py",
+          "monterey/layers/signals/registry.py",
+          "monterey/layers/universe.py"
+        ],
+        "sha256": "90189a90de3fa3de23f977899a0c3feb8b835a00c0a1460715870729636d0826"
+      }
+    },
+    {
+      "id": "COUP-332640db7da4",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey/legacy: 8 of the other 8 modules depend on it directly or through other modules (100%). It depends on no other module, the usual shape of a shared kernel: keep it small and stable.",
+      "subject": {
+        "module": "monterey-legacy"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 8,
+          "direct": 2,
+          "dependencies": 0,
+          "modules": 8,
+          "share": 1,
+          "sample": [
+            "desk",
+            "monterey",
+            "monterey-data",
+            "monterey-diagnostics",
+            "monterey-layers",
+            "monterey-sim",
+            "ops",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/legacy/__init__.py",
+          "monterey/legacy/sleeves/__init__.py",
+          "monterey/legacy/sleeves/backtest.py",
+          "monterey/legacy/sleeves/book.py",
+          "monterey/legacy/sleeves/compliance.py",
+          "monterey/legacy/sleeves/costs.py",
+          "monterey/legacy/sleeves/diagnostics.py",
+          "monterey/legacy/sleeves/exits.py",
+          "monterey/legacy/sleeves/fundamentals.py",
+          "monterey/legacy/sleeves/lab.py",
+          "monterey/legacy/sleeves/prices.py",
+          "monterey/legacy/sleeves/purify.py",
+          "monterey/legacy/sleeves/rules.py",
+          "monterey/legacy/sleeves/select.py",
+          "monterey/legacy/sleeves/stats.py",
+          "monterey/legacy/sleeves/triggers.py",
+          "monterey/legacy/sleeves/universe.py",
+          "monterey/legacy/sleeves/weighting.py"
+        ],
+        "sha256": "1dffa75f8c652c3d62114b90489beaf0e04fed8304f91c71d885b9c9e2868919"
+      }
+    },
+    {
+      "id": "COUP-5c629e617745",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "monterey/sim: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "monterey-sim"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 2,
+          "dependencies": 3,
+          "modules": 8,
+          "share": 0.88,
+          "sample": [
+            "desk",
+            "monterey",
+            "monterey-data",
+            "monterey-diagnostics",
+            "monterey-layers",
+            "ops",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/sim/__init__.py",
+          "monterey/sim/engine.py"
+        ],
+        "sha256": "82a51a33791e09eb5e27160f51663c66ae9b524944ba94d4b95bd3a757c4a1a0"
+      }
+    },
+    {
+      "id": "COUP-37d7eb2088c3",
+      "code": "coupling/concentration",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "ops: 7 of the other 8 modules depend on it directly or through other modules (88%). This is a static fact about where the project is concentrated, not proof that the module should be split.",
+      "subject": {
+        "module": "ops"
+      },
+      "evidence": {
+        "reasons": [
+          "reach"
+        ],
+        "reach": {
+          "dependents": 7,
+          "direct": 2,
+          "dependencies": 4,
+          "modules": 8,
+          "share": 0.88,
+          "sample": [
+            "desk",
+            "monterey",
+            "monterey-data",
+            "monterey-diagnostics",
+            "monterey-layers",
+            "monterey-sim",
+            "research-sleeves"
+          ]
+        },
+        "threshold": {
+          "reachShare": 0.5,
+          "sizeShare": 0.4,
+          "minModules": 6
+        }
+      },
+      "supportedFixes": [
+        "keep what dependents use small and stable: every change to it has to be checked against all of them",
+        "check whether most dependents need everything in it; a part only one or two modules use can live next to them",
+        "if this concentration is intended (a shared kernel, one cohesive responsibility), accept the finding with that reason"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ops/__init__.py",
+          "ops/__main__.py",
+          "ops/account.py",
+          "ops/activity.py",
+          "ops/alpaca.py",
+          "ops/audit.py",
+          "ops/batches.py",
+          "ops/breaches.py",
+          "ops/broker.py",
+          "ops/calendar.py",
+          "ops/cash.py",
+          "ops/cli.py",
+          "ops/commit.py",
+          "ops/data.py",
+          "ops/fund.py",
+          "ops/halt.py",
+          "ops/health.py",
+          "ops/ledger.py",
+          "ops/limits.py",
+          "ops/live_rules.py",
+          "ops/oms.py",
+          "ops/paths.py",
+          "ops/persist.py",
+          "ops/pipeline.py",
+          "ops/purify_ledger.py",
+          "ops/purify_ops.py",
+          "ops/quotes.py",
+          "ops/reconcile.py",
+          "ops/replay.py",
+          "ops/ruleset.py",
+          "ops/schedule.py",
+          "ops/session.py",
+          "ops/targets.py",
+          "ops/venues.py"
+        ],
+        "sha256": "0e0fcbbda7f38e064d1de81aa65c7c076c7a824287155954fff3443ba564fca2"
+      }
+    },
+    {
+      "id": "COUP-2c730bd6c273",
+      "code": "coupling/cycle",
+      "dimension": "coupling",
+      "severity": "warning",
+      "confidence": 1,
+      "message": "6 modules form a package-level dependency component containing deferred, conditional, or type-only edges: monterey → monterey/data → monterey. This grouping does not establish initialization behavior; it may also contain module-scope subcycles.",
+      "subject": {
+        "modules": [
+          "monterey",
+          "monterey-data",
+          "monterey-diagnostics",
+          "monterey-layers",
+          "monterey-sim",
+          "ops"
+        ]
+      },
+      "evidence": {
+        "kind": "mixed",
+        "path": [
+          "monterey",
+          "monterey-data"
+        ],
+        "edges": [
+          {
+            "from": "monterey",
+            "to": "monterey-data",
+            "weight": 2,
+            "lazy": 1,
+            "deferred": false
+          },
+          {
+            "from": "monterey",
+            "to": "monterey-diagnostics",
+            "weight": 7,
+            "lazy": 6,
+            "deferred": false
+          },
+          {
+            "from": "monterey",
+            "to": "monterey-sim",
+            "weight": 7,
+            "lazy": 7,
+            "deferred": true
+          },
+          {
+            "from": "monterey",
+            "to": "ops",
+            "weight": 2,
+            "lazy": 2,
+            "deferred": true
+          },
+          {
+            "from": "monterey-data",
+            "to": "monterey",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-diagnostics",
+            "to": "monterey",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-diagnostics",
+            "to": "monterey-data",
+            "weight": 3,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-layers",
+            "to": "monterey",
+            "weight": 7,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-layers",
+            "to": "monterey-data",
+            "weight": 4,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-sim",
+            "to": "monterey",
+            "weight": 2,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-sim",
+            "to": "monterey-data",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "monterey-sim",
+            "to": "monterey-layers",
+            "weight": 12,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "ops",
+            "to": "monterey",
+            "weight": 12,
+            "lazy": 1,
+            "deferred": false
+          },
+          {
+            "from": "ops",
+            "to": "monterey-data",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          },
+          {
+            "from": "ops",
+            "to": "monterey-diagnostics",
+            "weight": 3,
+            "lazy": 2,
+            "deferred": false
+          },
+          {
+            "from": "ops",
+            "to": "monterey-sim",
+            "weight": 1,
+            "lazy": 0,
+            "deferred": false
+          }
+        ],
+        "closingLazyImports": [
+          {
+            "file": "monterey/__init__.py",
+            "line": 20,
+            "to": "monterey/sim/__init__.py"
+          },
+          {
+            "file": "monterey/__init__.py",
+            "line": 20,
+            "to": "monterey/sim/engine.py"
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 59,
+            "to": "monterey/sim/__init__.py"
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 80,
+            "to": "monterey/sim/__init__.py"
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 80,
+            "to": "monterey/sim/engine.py"
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 28,
+            "to": "ops/__init__.py"
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 28,
+            "to": "ops/fund.py"
+          }
+        ],
+        "imports": [
+          {
+            "file": "monterey/__main__.py",
+            "line": 56,
+            "to": "monterey/data/__init__.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 17,
+            "to": "monterey/data/__init__.py"
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 57,
+            "to": "monterey/diagnostics/__init__.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 95,
+            "to": "monterey/diagnostics/__init__.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/__init__.py",
+            "line": 20,
+            "to": "monterey/sim/__init__.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "monterey/__init__.py",
+            "line": 20,
+            "to": "monterey/sim/engine.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 28,
+            "to": "ops/__init__.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 28,
+            "to": "ops/fund.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "monterey/data/loader.py",
+            "line": 14,
+            "to": "monterey/paths.py"
+          },
+          {
+            "file": "monterey/diagnostics/report.py",
+            "line": 12,
+            "to": "monterey/ledger.py"
+          },
+          {
+            "file": "monterey/diagnostics/compliance.py",
+            "line": 7,
+            "to": "monterey/data/__init__.py"
+          },
+          {
+            "file": "monterey/diagnostics/compliance.py",
+            "line": 7,
+            "to": "monterey/data/research_data.py"
+          }
+        ],
+        "totalImports": 66,
+        "threshold": null
+      },
+      "supportedFixes": [
+        "move the shared piece both sides need into a new leaf module",
+        "invert one edge by passing the dependency in as a parameter",
+        "if one direction is a single import, check whether it is a convenience re-export that can be dropped"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/__init__.py",
+          "monterey/__main__.py",
+          "monterey/data/__init__.py",
+          "monterey/data/loader.py",
+          "monterey/data/research_data.py",
+          "monterey/diagnostics/__init__.py",
+          "monterey/diagnostics/attribution.py",
+          "monterey/diagnostics/compliance.py",
+          "monterey/diagnostics/exposure.py",
+          "monterey/diagnostics/performance.py",
+          "monterey/diagnostics/report.py",
+          "monterey/layers/__init__.py",
+          "monterey/layers/accounting.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/execution.py",
+          "monterey/layers/overlay.py",
+          "monterey/layers/screen.py",
+          "monterey/layers/signals/__init__.py",
+          "monterey/layers/signals/brains.py",
+          "monterey/layers/signals/registry.py",
+          "monterey/layers/universe.py",
+          "monterey/ledger.py",
+          "monterey/paths.py",
+          "monterey/research.py",
+          "monterey/sim/__init__.py",
+          "monterey/sim/engine.py",
+          "monterey/spec.py",
+          "monterey/sprints.py",
+          "ops/__init__.py",
+          "ops/__main__.py",
+          "ops/account.py",
+          "ops/activity.py",
+          "ops/alpaca.py",
+          "ops/audit.py",
+          "ops/batches.py",
+          "ops/breaches.py",
+          "ops/broker.py",
+          "ops/calendar.py",
+          "ops/cash.py",
+          "ops/cli.py",
+          "ops/commit.py",
+          "ops/data.py",
+          "ops/fund.py",
+          "ops/halt.py",
+          "ops/health.py",
+          "ops/ledger.py",
+          "ops/limits.py",
+          "ops/live_rules.py",
+          "ops/oms.py",
+          "ops/paths.py",
+          "ops/persist.py",
+          "ops/pipeline.py",
+          "ops/purify_ledger.py",
+          "ops/purify_ops.py",
+          "ops/quotes.py",
+          "ops/reconcile.py",
+          "ops/replay.py",
+          "ops/ruleset.py",
+          "ops/schedule.py",
+          "ops/session.py",
+          "ops/targets.py",
+          "ops/venues.py"
+        ],
+        "sha256": "50b2c234448b359cc0c08dbb01354738fcd85dac18a669c2a1e66e19ce4ca398"
+      }
+    },
+    {
+      "id": "COUP-1490ed940fd0",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey has an entry point (monterey/__init__.py), but 18 imports from 6 modules reach 3 of its internal files directly.",
+      "subject": {
+        "module": "monterey"
+      },
+      "evidence": {
+        "entries": [
+          "monterey/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "monterey/ledger.py",
+          "monterey/paths.py",
+          "monterey/spec.py"
+        ],
+        "moduleFiles": 7,
+        "consumers": [
+          "desk",
+          "monterey-data",
+          "monterey-diagnostics",
+          "monterey-layers",
+          "monterey-sim",
+          "ops"
+        ],
+        "viaEntry": 14,
+        "totalImports": 18,
+        "files": [
+          "desk/app.py",
+          "desk/model.py",
+          "monterey/data/loader.py",
+          "monterey/diagnostics/report.py",
+          "monterey/layers/accounting.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/execution.py",
+          "monterey/layers/overlay.py",
+          "monterey/layers/screen.py",
+          "monterey/layers/signals/registry.py",
+          "monterey/layers/universe.py",
+          "monterey/sim/engine.py",
+          "ops/fund.py",
+          "ops/live_rules.py"
+        ],
+        "imports": [
+          {
+            "file": "desk/app.py",
+            "line": 681,
+            "to": "monterey/ledger.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "desk/model.py",
+            "line": 94,
+            "to": "monterey/ledger.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "desk/model.py",
+            "line": 107,
+            "to": "monterey/ledger.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/data/loader.py",
+            "line": 14,
+            "to": "monterey/paths.py"
+          },
+          {
+            "file": "monterey/diagnostics/report.py",
+            "line": 12,
+            "to": "monterey/ledger.py"
+          },
+          {
+            "file": "monterey/layers/accounting.py",
+            "line": 12,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/layers/construction.py",
+            "line": 10,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/layers/execution.py",
+            "line": 11,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/layers/overlay.py",
+            "line": 15,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/layers/screen.py",
+            "line": 8,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/layers/signals/registry.py",
+            "line": 17,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/layers/universe.py",
+            "line": 8,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 35,
+            "to": "monterey/ledger.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 36,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "ops/fund.py",
+            "line": 18,
+            "to": "monterey/ledger.py"
+          },
+          {
+            "file": "ops/fund.py",
+            "line": 19,
+            "to": "monterey/paths.py"
+          },
+          {
+            "file": "ops/fund.py",
+            "line": 21,
+            "to": "monterey/spec.py"
+          },
+          {
+            "file": "ops/live_rules.py",
+            "line": 7,
+            "to": "monterey/spec.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from monterey/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/app.py",
+          "desk/model.py",
+          "monterey/data/loader.py",
+          "monterey/diagnostics/report.py",
+          "monterey/layers/accounting.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/execution.py",
+          "monterey/layers/overlay.py",
+          "monterey/layers/screen.py",
+          "monterey/layers/signals/registry.py",
+          "monterey/layers/universe.py",
+          "monterey/ledger.py",
+          "monterey/paths.py",
+          "monterey/sim/engine.py",
+          "monterey/spec.py",
+          "ops/fund.py",
+          "ops/live_rules.py"
+        ],
+        "sha256": "09c734b6e939c63d565df5156334e6b14c6629c90e288ee22c6a7b125d8f7f52"
+      }
+    },
+    {
+      "id": "COUP-adac9cd8eca6",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey/data has an entry point (monterey/data/__init__.py), but 1 import from 1 module reach 1 of its internal files directly.",
+      "subject": {
+        "module": "monterey-data"
+      },
+      "evidence": {
+        "entries": [
+          "monterey/data/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "monterey/data/research_data.py"
+        ],
+        "moduleFiles": 3,
+        "consumers": [
+          "monterey-diagnostics"
+        ],
+        "viaEntry": 10,
+        "totalImports": 1,
+        "files": [
+          "monterey/diagnostics/compliance.py"
+        ],
+        "imports": [
+          {
+            "file": "monterey/diagnostics/compliance.py",
+            "line": 7,
+            "to": "monterey/data/research_data.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from monterey/data/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/data/research_data.py",
+          "monterey/diagnostics/compliance.py"
+        ],
+        "sha256": "fbb7c0dd476bc9145c40535a1ef1e1f71b8826c850212b1f427e572c579fafab"
+      }
+    },
+    {
+      "id": "COUP-43e47971d48f",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey/diagnostics has an entry point (monterey/diagnostics/__init__.py), but 4 imports from 3 modules reach 1 of its internal files directly.",
+      "subject": {
+        "module": "monterey-diagnostics"
+      },
+      "evidence": {
+        "entries": [
+          "monterey/diagnostics/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "monterey/diagnostics/performance.py"
+        ],
+        "moduleFiles": 6,
+        "consumers": [
+          "desk",
+          "monterey",
+          "ops"
+        ],
+        "viaEntry": 8,
+        "totalImports": 4,
+        "files": [
+          "desk/model.py",
+          "monterey/research.py",
+          "monterey/sprints.py",
+          "ops/health.py"
+        ],
+        "imports": [
+          {
+            "file": "desk/model.py",
+            "line": 106,
+            "to": "monterey/diagnostics/performance.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 95,
+            "to": "monterey/diagnostics/performance.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/sprints.py",
+            "line": 25,
+            "to": "monterey/diagnostics/performance.py",
+            "lazy": true
+          },
+          {
+            "file": "ops/health.py",
+            "line": 27,
+            "to": "monterey/diagnostics/performance.py",
+            "lazy": true,
+            "conditional": true
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from monterey/diagnostics/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py",
+          "monterey/diagnostics/performance.py",
+          "monterey/research.py",
+          "monterey/sprints.py",
+          "ops/health.py"
+        ],
+        "sha256": "5c574cd86b22fd6b37297af63a41eec608a6a1b83f4f3421674a8cd8c83cde22"
+      }
+    },
+    {
+      "id": "COUP-098b5a263e9b",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey/layers has an entry point (monterey/layers/__init__.py), but 6 imports from 1 module reach 6 of its internal files directly.",
+      "subject": {
+        "module": "monterey-layers"
+      },
+      "evidence": {
+        "entries": [
+          "monterey/layers/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "monterey/layers/accounting.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/execution.py",
+          "monterey/layers/overlay.py",
+          "monterey/layers/screen.py",
+          "monterey/layers/signals/__init__.py"
+        ],
+        "moduleFiles": 10,
+        "consumers": [
+          "monterey-sim"
+        ],
+        "viaEntry": 6,
+        "totalImports": 6,
+        "files": [
+          "monterey/sim/engine.py"
+        ],
+        "imports": [
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 29,
+            "to": "monterey/layers/accounting.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 30,
+            "to": "monterey/layers/construction.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 31,
+            "to": "monterey/layers/execution.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 32,
+            "to": "monterey/layers/overlay.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 33,
+            "to": "monterey/layers/screen.py"
+          },
+          {
+            "file": "monterey/sim/engine.py",
+            "line": 34,
+            "to": "monterey/layers/signals/__init__.py"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from monterey/layers/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/layers/accounting.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/execution.py",
+          "monterey/layers/overlay.py",
+          "monterey/layers/screen.py",
+          "monterey/layers/signals/__init__.py",
+          "monterey/sim/engine.py"
+        ],
+        "sha256": "ef3383684d659411b1930cabc3f0f86641cdd0a0ce693924b05f5ee2718cf533"
+      }
+    },
+    {
+      "id": "COUP-2b459db07653",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey/legacy has an entry point (monterey/legacy/__init__.py), but 14 imports from 2 modules reach 6 of its internal files directly.",
+      "subject": {
+        "module": "monterey-legacy"
+      },
+      "evidence": {
+        "entries": [
+          "monterey/legacy/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "monterey/legacy/sleeves/__init__.py",
+          "monterey/legacy/sleeves/compliance.py",
+          "monterey/legacy/sleeves/fundamentals.py",
+          "monterey/legacy/sleeves/rules.py",
+          "monterey/legacy/sleeves/select.py",
+          "monterey/legacy/sleeves/weighting.py"
+        ],
+        "moduleFiles": 18,
+        "consumers": [
+          "monterey-layers",
+          "research-sleeves"
+        ],
+        "viaEntry": 8,
+        "totalImports": 14,
+        "files": [
+          "Research/sleeves/__init__.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/signals/brains.py"
+        ],
+        "imports": [
+          {
+            "file": "Research/sleeves/__init__.py",
+            "line": 38,
+            "to": "monterey/legacy/sleeves/__init__.py"
+          },
+          {
+            "file": "Research/sleeves/__init__.py",
+            "line": 39,
+            "to": "monterey/legacy/sleeves/__init__.py"
+          },
+          {
+            "file": "monterey/layers/construction.py",
+            "line": 9,
+            "to": "monterey/legacy/sleeves/__init__.py"
+          },
+          {
+            "file": "monterey/layers/construction.py",
+            "line": 9,
+            "to": "monterey/legacy/sleeves/weighting.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 9,
+            "to": "monterey/legacy/sleeves/__init__.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 9,
+            "to": "monterey/legacy/sleeves/fundamentals.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 10,
+            "to": "monterey/legacy/sleeves/__init__.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 10,
+            "to": "monterey/legacy/sleeves/rules.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 11,
+            "to": "monterey/legacy/sleeves/__init__.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 11,
+            "to": "monterey/legacy/sleeves/select.py"
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 82,
+            "to": "monterey/legacy/sleeves/__init__.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 82,
+            "to": "monterey/legacy/sleeves/compliance.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 162,
+            "to": "monterey/legacy/sleeves/__init__.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/layers/signals/brains.py",
+            "line": 162,
+            "to": "monterey/legacy/sleeves/compliance.py",
+            "lazy": true
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from monterey/legacy/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "Research/sleeves/__init__.py",
+          "monterey/layers/construction.py",
+          "monterey/layers/signals/brains.py",
+          "monterey/legacy/sleeves/__init__.py",
+          "monterey/legacy/sleeves/compliance.py",
+          "monterey/legacy/sleeves/fundamentals.py",
+          "monterey/legacy/sleeves/rules.py",
+          "monterey/legacy/sleeves/select.py",
+          "monterey/legacy/sleeves/weighting.py"
+        ],
+        "sha256": "38eda98d03a63afec5ef63535d4932d1e5bd52d2971536a2744bc06fe8f517e1"
+      }
+    },
+    {
+      "id": "COUP-abe8310c54c6",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "monterey/sim has an entry point (monterey/sim/__init__.py), but 3 imports from 1 module reach 1 of its internal files directly.",
+      "subject": {
+        "module": "monterey-sim"
+      },
+      "evidence": {
+        "entries": [
+          "monterey/sim/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "monterey/sim/engine.py"
+        ],
+        "moduleFiles": 2,
+        "consumers": [
+          "monterey"
+        ],
+        "viaEntry": 5,
+        "totalImports": 3,
+        "files": [
+          "monterey/__init__.py",
+          "monterey/research.py"
+        ],
+        "imports": [
+          {
+            "file": "monterey/__init__.py",
+            "line": 20,
+            "to": "monterey/sim/engine.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 80,
+            "to": "monterey/sim/engine.py",
+            "lazy": true
+          },
+          {
+            "file": "monterey/research.py",
+            "line": 113,
+            "to": "monterey/sim/engine.py",
+            "lazy": true
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from monterey/sim/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "monterey/__init__.py",
+          "monterey/research.py",
+          "monterey/sim/engine.py"
+        ],
+        "sha256": "1e002660c9905e26c3dd148e71cea610e3f520337a3d1f3615f5f7f4d3bda053"
+      }
+    },
+    {
+      "id": "COUP-160451300f26",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "ops has an entry point (ops/__init__.py), but 4 imports from 2 modules reach 4 of its internal files directly.",
+      "subject": {
+        "module": "ops"
+      },
+      "evidence": {
+        "entries": [
+          "ops/__init__.py"
+        ],
+        "entrySource": "detected",
+        "internalFiles": [
+          "ops/fund.py",
+          "ops/health.py",
+          "ops/live_rules.py",
+          "ops/paths.py"
+        ],
+        "moduleFiles": 34,
+        "consumers": [
+          "desk",
+          "monterey"
+        ],
+        "viaEntry": 4,
+        "totalImports": 4,
+        "files": [
+          "desk/model.py",
+          "monterey/__main__.py"
+        ],
+        "imports": [
+          {
+            "file": "desk/model.py",
+            "line": 11,
+            "to": "ops/paths.py"
+          },
+          {
+            "file": "desk/model.py",
+            "line": 441,
+            "to": "ops/live_rules.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "desk/model.py",
+            "line": 464,
+            "to": "ops/health.py",
+            "lazy": true,
+            "conditional": true
+          },
+          {
+            "file": "monterey/__main__.py",
+            "line": 28,
+            "to": "ops/fund.py",
+            "lazy": true,
+            "conditional": true
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "export what consumers need from ops/__init__.py and change the cited imports to use it",
+        "if a file is meant to be public, add it to rules.coupling.internalLeak.entries"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "desk/model.py",
+          "monterey/__main__.py",
+          "ops/fund.py",
+          "ops/health.py",
+          "ops/live_rules.py",
+          "ops/paths.py"
+        ],
+        "sha256": "ccb1e6381c5f2f32f3f3f336f24317f5dfe67a76b19dee44d4fbc7ac20c0eaae"
+      }
+    }
+  ]
+}

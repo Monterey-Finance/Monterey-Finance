@@ -26,7 +26,7 @@ The NAV history from 2020 to September 2026 is a **replay of past data**, not a 
 
 | Layer | Rule |
 | --- | --- |
-| Universe | S&P 500 members on that date, including companies that later left |
+| Universe | S&P 500 members on that date, including companies that later left, where data exists (issue 9) |
 | Screen | Banned activities, plus debt / cash / receivables under 30 / 30 / 70% |
 | Brain | `fcf_quality`: top half by free cash flow ÷ sales, at least 20 names |
 | Construction | Weighted by company size, max 10% per stock, no sector limit |
@@ -53,6 +53,7 @@ The stock list rebuilds when a new month-end fundamentals snapshot arrives. The 
 
 - **The switch is the largest cost.** It cut 18 times and left the book not fully invested on 352 sessions, mostly in cash earning 0%. It sells after falls and returns after part of the rebound.
 - **The stock list is not a separate edge.** On fully invested days it returned +183% against +226% for SPUS.
+- **It is rarely ahead of SPUS.** It led in 20% of rolling 12-month periods and in 2 of 7 calendar years.
 - **It is mostly technology**: about 65% of the last book.
 
 > Other documents quote +106.4% and 11.4%. Those runs used a cache whose prices ended on 2026-09-25. Experiments share that cut-off, so compare experiments with **+106.4% / Calmar 0.46**, not with the table above.
@@ -143,6 +144,8 @@ CI logs say: "No membership stints in the cache… using today's list." It loads
 
 **8. `--venue alpaca` sends no orders.** In the production path it only sets a label. The Alpaca paper client exists and is connected only to the older path.
 
+**9. Nearly half the companies that left the index have no data.** Of 121 that left since 2020, 57 have no prices or ratios in the v2 snapshot, so the book could never buy them. That is 52 of 505 index members in January 2020, falling to 4 in January 2026. Examples: ATVI, TWTR, XLNX, ANSS, HES. Some were bought at a premium and some failed, so the effect on results could go either way. Treat the early years of every backtest as approximate.
+
 ### Housekeeping
 
 - Local position, order and fill tables end on 2026-09-25; NAV ends on 2026-09-30. The trading and concentration sections of `diagnostics.json` cover only a few days.
@@ -187,20 +190,15 @@ idea → notebook changes ONE layer → ledgers/experiments/ → kill rules + Ca
 | 26 Forced exits | Retry until sold | +106.3% | −24.8% | 0.46 | No effect: the 13 "late" names were valid rebuys |
 | 27 Activity audit | n/a | n/a | n/a | n/a | **Not started** |
 
+**No variant beat SPUS on total return** (+211.7% over the same window). Passing the kill rules means "not worse than v2", not "good enough".
+
 **Caution:** many variants were tested on the same 2020–2026 history, so the best scores are partly luck. Treat them as candidates until they hold up on new data.
 
 ---
 
 ## 7. Next steps
 
-Proposed order, for the owner to confirm:
-
-1. Fix issues 1–3 so the paper book marks real sessions again, then catch up from 1 October.
-2. Fix issues 4 and 5, so the engine has a working check and the book can stop itself.
-3. Run paper 27. It decides which holdings are defensible as Halal.
-4. Test papers 21 and 23 **together**; each was only tested alone.
-5. Fix issue 6, then decide on a v3 book.
-6. Later: connect the Alpaca paper account, then consider the product UI.
+The month-by-month plan is in [ROADMAP-2027.md](ROADMAP-2027.md). First up, in December 2026: fix issues 1–3 so the paper book marks real sessions again, then catch up from 1 October.
 
 ---
 
@@ -225,6 +223,7 @@ Newest first. Record changes to the live book, pipeline or status.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-15 | Target changed to beating SPUS consistently. Roadmap added. Missing data for former index members recorded |
 | 2026-12-15 | File created from a full code and CI review. Found the paper book stalled since 2026-09-30 |
 | 2026-11-03 | Verdicts recorded for papers 16 and 18–25 |
 | 2026-10-01 | v2 replaced v1 on the rebuilt engine |

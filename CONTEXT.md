@@ -8,6 +8,7 @@ Read this first in any new conversation about the project. It covers what Monter
 | --- | --- |
 | Why does this exist, and how is the code organised? | This file |
 | What is running, how, and what is broken? | [FUND.md](FUND.md) |
+| What are we building, month by month? | [ROADMAP-2027.md](ROADMAP-2027.md) |
 | Exact function signatures and spec keys | [docs/fund.md](docs/fund.md) |
 | How to write a research notebook | [Research/pipeline.md](Research/pipeline.md) |
 | Frozen kill rules and the papers 07–15 decisions | [Research/book-construction-status.md](Research/book-construction-status.md) |
@@ -41,15 +42,17 @@ Nothing here is legally a fund or a firm yet. "Fund" in the code means the paper
 
 1. **Halal first.** Shariah screens are hard constraints. No return justifies breaking one.
 2. **Long-only and unleveraged.** No shorting, margin, interest-bearing products or derivatives.
-3. **Steady growth is the mandate.** Books are scored on **Calmar** (yearly growth ÷ worst fall) and **max drawdown**. Beating SPUS, the Halal large-cap ETF, is not the official target.
+3. **Consistent profit, ahead of SPUS.** The target is to beat SPUS, the Halal large-cap ETF, after costs and in most 12-month periods, without a worse maximum fall. Calmar (yearly growth ÷ worst fall) and drawdown remain the risk checks. Owner's decision, 2026-12-15; it replaces the older "steady growth, not beating SPUS" wording in other documents.
 4. **Honest tests.** Use only data known on the date. A signal at today's close trades at the next open. Costs, dividends and purification are charged.
 5. **One engine.** Live runs, replays and notebooks all step through `monterey.sim`. Never add a second backtester.
 6. **Rules are versioned.** A book is a YAML file with a hash. Same hash means same rules.
 7. **Change one layer at a time**, score it against v2, and kill it if it fails a frozen rule.
 
-### Open question: does the mandate match the goal?
+### How success is measured
 
-The written mandate is steady growth. The owner's goal is long-term wealth. Over the test window v2 trailed SPUS on both total return and Calmar (figures in [FUND.md](FUND.md#3-performance)). Until a book beats simply holding SPUS on some measure the owner cares about, the case for running it with real money is not made. **Owner to decide:** is SPUS the bar to beat, and on which measure?
+The owner set two measures on 2026-12-15: how much working infrastructure gets built, and how consistently the book profits, ahead of SPUS if possible. Both scoreboards and their numeric targets are in [ROADMAP-2027.md](ROADMAP-2027.md#how-success-is-measured).
+
+The gap is large: v2 trailed SPUS, and no tested variant has beaten SPUS on total return. Until one does, the case for running this with real money instead of holding SPUS is not made.
 
 ---
 
@@ -186,7 +189,7 @@ Change the "Last verified" date only after checking the code. Replace outdated t
 
 ## 8. Decisions waiting on the owner
 
-1. What is the bar: SPUS, or drawdown alone? (Section 2)
+1. Confirm or change the numeric targets in ROADMAP-2027.md.
 2. Which halal vehicle holds idle cash?
 3. Who reviews the Shariah rules, and when?
 4. What must be true before real money goes in? A starting proposal is in [FUND.md](FUND.md#8-before-real-money).

@@ -1,0 +1,230 @@
+# FUND: operations and pipeline
+
+**Last verified against code and CI logs:** 2026-12-15 (commit `d94ff732`)
+
+How the paper book runs, its current state, and what is being worked on. For goals, principles and the code map, read [CONTEXT.md](CONTEXT.md). For function signatures, read [docs/fund.md](docs/fund.md).
+
+---
+
+## 1. Status
+
+| | |
+| --- | --- |
+| Capital | Paper only, $1,000,000 start |
+| Live book | `fcf-sma-v2-baseline`, hash `6ca86844209e` |
+| Last marked session | **2026-09-30**, NAV **$2,044,321.69** |
+| Automation | Runs on weekdays and reports success, but **has not marked a new session since** |
+| Tests | 61 pass, 1 fails (issue 4) |
+
+> **The paper fund is stalled.** About 50 trading sessions are missing. The daily "Mark paper NAV" commits change only tiny rounding digits in `diagnostics.json`. See issue 1.
+
+The NAV history from 2020 to September 2026 is a **replay of past data**, not a live track record.
+
+---
+
+## 2. The live book
+
+| Layer | Rule |
+| --- | --- |
+| Universe | S&P 500 members on that date, including companies that later left |
+| Screen | Banned activities, plus debt / cash / receivables under 30 / 30 / 70% |
+| Brain | `fcf_quality`: top half by free cash flow ÷ sales, at least 20 names |
+| Construction | Weighted by company size, max 10% per stock, no sector limit |
+| Overlay | All cash when SPY is below its 200-day average |
+| Execution | Decide at the close, fill at the next open. Rebalance daily, skip trades under $100 |
+| Accounting | Dividends credited, 0.10% cost per fill, impure slice deducted on the ex-date |
+
+The stock list rebuilds when a new month-end fundamentals snapshot arrives. The switch, filing failures and share counts are checked every session.
+
+---
+
+## 3. Performance
+
+2020-01-02 to 2026-09-30, from the committed `diagnostics.json`:
+
+| | v2 book | SPUS | SPY |
+| --- | ---: | ---: | ---: |
+| Total return | +104.6% | +209.1% | +158.2% |
+| Yearly growth (CAGR) | 11.2% | 18.2% | 15.1% |
+| Max drawdown | −24.8% | −30.8% | −33.7% |
+| Calmar | 0.45 | 0.59 | 0.45 |
+
+**Reading it:** the book falls less than SPUS, but gives up so much return that SPUS also wins on Calmar, the book's own score.
+
+- **The switch is the largest cost.** It cut 18 times and left the book not fully invested on 352 sessions, mostly in cash earning 0%. It sells after falls and returns after part of the rebound.
+- **The stock list is not a separate edge.** On fully invested days it returned +183% against +226% for SPUS.
+- **It is mostly technology**: about 65% of the last book.
+
+> Other documents quote +106.4% and 11.4%. Those runs used a cache whose prices ended on 2026-09-25. Experiments share that cut-off, so compare experiments with **+106.4% / Calmar 0.46**, not with the table above.
+
+---
+
+## 4. The pipeline
+
+### One session (`monterey/sim/engine.py`)
+
+1. Credit dividends to yesterday's holders and deduct the impure slice.
+2. Fill yesterday's orders at today's open: sells first, whole shares, limited by cash.
+3. At the close, work out the switch, the stock list, filing failures and target weights.
+4. Write orders for tomorrow's open.
+5. Cash out any holding with no price for about a week.
+6. Mark NAV.
+
+### Weekday automation (`.github/workflows/main.yml`)
+
+```text
+22:30 UTC, Mon–Fri (GitHub often starts it hours late)
+  1. Install the package
+  2. Download the halalquant cache and ledgers from Cloudflare R2
+  3. replay_book(2020-01-02 → today)     catches up any missing sessions
+  4. run_live_session(today)
+  5. Upload the cache and ledgers to R2
+  6. Commit spec, manifest, NAV, diagnostics and account to main
+```
+
+### Where the records live
+
+| Record | Location |
+| --- | --- |
+| Official NAV | `ledgers/<book>/<hash>/nav.parquet` |
+| Exact rules used | `ledgers/<book>/<hash>/spec.yaml` |
+| State to resume from | `manifest.json` → `state`, same folder |
+| Positions, orders, fills, cashflows, events | Same folder; on R2, not in git |
+| Paper account, audit log | `ops/state/account.json`, `audit.jsonl` |
+| NAV copy for older readers | `ops/state/nav.csv` |
+
+### Commands
+
+```bash
+pip install -e ".[dev]"
+
+python -m ops run --as-of today                  # refresh data, run one session
+python -m ops replay --start 2020-01-02 --end YYYY-MM-DD   # catch up; does not refresh data
+python -m ops health                             # risk figures
+python -m desk                                   # terminal viewer
+python -m monterey run <book> --start … --end …  # simulate a book
+pytest monterey/tests ops/tests desk/tests
+```
+
+`python -m monterey run` on the live spec writes into the official ledger folder. Use a spec with a new `id` for experiments.
+
+---
+
+## 5. Known issues
+
+Found by reading the code and CI logs on 2026-12-15. None is fixed yet.
+
+### Blocking
+
+**1. The automation never refreshes market data.**
+The workflow calls `replay_book(..., refresh=True)`, but there `refresh` only rebuilds the local snapshot from the existing cache. The function that downloads new data, `refresh_facts()`, runs only from `run_live_session(refresh=True)`, and the workflow passes `False`. No new prices means no new sessions, and the job still exits green.
+*Likely fix:* call `refresh_facts` before loading data in `replay_book`, and fail the job when the last marked session is stale.
+
+**2. The cloud cache has no point-in-time index membership.**
+CI logs say: "No membership stints in the cache… using today's list." It loads 503 symbols; the local v2 snapshot has 624. Fixing issue 1 alone could resume the book on the wrong universe under the v2 hash. Put the complete cache on R2, and make a `pit: true` book refuse to run without membership data.
+
+**3. Late runs can use the wrong date.**
+"Today" is the date the job starts. Recent runs started anywhere from 17:46 UTC to the following midday, including a Saturday. Once data refreshes, a run during US market hours could mark an unfinished day. Resolve "today" to the last *completed* session.
+
+### Important
+
+**4. The v1 parity test is broken.** It compares v1 with `ops/state/nav.csv`, which now mirrors v2. It should read the archived v1 ledger. Until then the engine has no working parity check.
+
+**5. The safety halt is not wired to production.** The check that halts on mismatched holdings, missing prices or negative cash exists only in the older path. `ops/fund.py` respects a halt but never raises one.
+
+**6. Rule changes are unreliable.**
+- After a throttle change is confirmed, confirming any second change fails with "cannot change kind".
+- The CLI has flags for only six settings. `drift_band`, `sector_cap` and others are allowed but have no flag.
+- The two best research candidates, `overlay.ticker` and `accounting.cash_yield`, are not allowed at all.
+- `ops/state/` ignores new files in git, so a confirmed overlay does not reach the automation by itself.
+- A new hash makes the automation replay from 2020 as a new book.
+
+**7. Paper deposits and withdrawals do not stick.** They change `account.json`, but the live session resumes from the ledger's state and overwrites it. Monthly contributions are applied only in the older path.
+
+**8. `--venue alpaca` sends no orders.** In the production path it only sets a label. The Alpaca paper client exists and is connected only to the older path.
+
+### Housekeeping
+
+- Local position, order and fill tables end on 2026-09-25; NAV ends on 2026-09-30. The trading and concentration sections of `diagnostics.json` cover only a few days.
+- Sector labels are inconsistent ("technology" and "information technology", "healthcare" and "health care"), which would weaken a sector cap.
+- `ops/runs/` (229 MB) and `__pycache__` files are tracked in git.
+- Outdated documents: `Research/README.md` lists papers 21–26 as queued, though they have been run. The PRD describes the old `ops/runs/` file layout.
+
+---
+
+## 6. Research queue
+
+How an idea becomes a live rule:
+
+```text
+idea → notebook changes ONE layer → ledgers/experiments/ → kill rules + Calmar and drawdown vs v2
+     → written verdict → owner decides → rule change → new hash
+```
+
+**Kill rules** (implemented in `monterey/sprints.py`). A trial fails if any is true:
+
+1. Its 2022 return is more than 5 points worse than SPUS.
+2. Its 2020–2022 drawdown is worse than SPUS.
+3. Its 2020–2022 Calmar is below both v2 and SPUS.
+4. Its 2023 return is more than 15 points worse than v2.
+
+**Results against v2** (+106.4%, drawdown −24.8%, Calmar 0.46):
+
+| Paper | Best or key variant | Return | Drawdown | Calmar | Verdict |
+| --- | --- | ---: | ---: | ---: | --- |
+| 16 Switch tuning | Keep 50% invested when off | +150.9% | −24.4% | 0.60 | Passed, not promoted |
+| 16 | Always invested | +194.9% | −30.5% | 0.57 | Passed, not promoted |
+| 16 | 12% volatility target | +92.7% | −17.8% | 0.57 | Passed, a different product |
+| 17 Survivorship | Today's index list | +111.6% | −24.6% | 0.48 | Measurement only, never use |
+| 18 Execution | 1% drift band | +107.3% | −24.5% | 0.47 | Optional: ~90% fewer fills |
+| 19 FCF layers | Drop lowest 20% by FCF yield | +109.2% | −24.1% | 0.48 | Passed, small gain |
+| 20 Sector / name caps | 50% sector cap | +101.8% | −24.8% | 0.44 | Rejected |
+| **21 Halal cash** | 4% yield on idle cash | +117.4% | −22.3% | 0.55 | **Candidate**, needs a real vehicle |
+| 22 NAV brake | Cut to 50% after a 12% fall | +117.4% | −22.6% | 0.54 | Candidate, needs more testing |
+| **23 SPUS switch** | 200-day average on SPUS, not SPY | +132.9% | −23.5% | 0.57 | **Candidate** |
+| 24 FCF floor | 10% floor | +94.7% | −24.3% | 0.43 | Rejected |
+| 25 Sector floors | Health 10 / industrials 10 / staples 5 | +99.6% | −24.7% | 0.44 | Rejected |
+| 26 Forced exits | Retry until sold | +106.3% | −24.8% | 0.46 | No effect: the 13 "late" names were valid rebuys |
+| 27 Activity audit | n/a | n/a | n/a | n/a | **Not started** |
+
+**Caution:** many variants were tested on the same 2020–2026 history, so the best scores are partly luck. Treat them as candidates until they hold up on new data.
+
+---
+
+## 7. Next steps
+
+Proposed order, for the owner to confirm:
+
+1. Fix issues 1–3 so the paper book marks real sessions again, then catch up from 1 October.
+2. Fix issues 4 and 5, so the engine has a working check and the book can stop itself.
+3. Run paper 27. It decides which holdings are defensible as Halal.
+4. Test papers 21 and 23 **together**; each was only tested alone.
+5. Fix issue 6, then decide on a v3 book.
+6. Later: connect the Alpaca paper account, then consider the product UI.
+
+---
+
+## 8. Before real money
+
+A proposed checklist; nothing here is agreed yet.
+
+- [ ] At least 6–12 months of uninterrupted forward paper results
+- [ ] The book beats simply holding SPUS on a measure the owner chose in advance
+- [ ] A qualified scholar has reviewed the screens, purification and cash handling
+- [ ] Purification covers names with missing data, and donations are actually paid
+- [ ] A named halal vehicle for idle cash, and a non-interest brokerage setup
+- [ ] Broker orders, reconciliation and the halt tested end to end on a paper broker
+- [ ] Tax and legal advice for the owner's country, especially before handling anyone else's money
+- [ ] A small starting amount and a written loss limit
+
+---
+
+## 9. Change log
+
+Newest first. Record changes to the live book, pipeline or status.
+
+| Date | Change |
+| --- | --- |
+| 2026-12-15 | File created from a full code and CI review. Found the paper book stalled since 2026-09-30 |
+| 2026-11-03 | Verdicts recorded for papers 16 and 18–25 |
+| 2026-10-01 | v2 replaced v1 on the rebuilt engine |

@@ -175,6 +175,19 @@ def test_point_in_time_name_is_not_held_before_it_joins() -> None:
     assert (ledger.positions[ledger.positions["symbol"] == "BANK"]["shares"] == 0).all()
 
 
+def test_pit_book_refuses_data_without_membership() -> None:
+    from dataclasses import replace
+
+    from monterey.layers.universe import MissingMembershipError
+
+    data = replace(make_data(crash_on=None, breach=None), stints=pd.DataFrame())
+    with pytest.raises(MissingMembershipError):
+        simulate(_spec(), data, "2020-01-02", "2020-01-31")
+    # A book that asks for today's list still runs on the same data.
+    ledger = simulate(_spec(universe={"pit": False}), data, "2020-01-02", "2020-01-31")
+    assert not ledger.nav.empty
+
+
 def test_delisted_name_is_cashed_at_last_close() -> None:
     data = make_data(crash_on=None, breach=None, delist=("AAA", "2020-03-02"))
     ledger = simulate(_spec(), data, "2020-01-02", "2020-03-31")

@@ -2,7 +2,7 @@
 
 A notebook loads one snapshot of market facts, copies the v2 book, changes one section, and asks the simulator to step every session. The same path writes the ledger that ops and the desk read.
 
-The live book is `books/fcf-sma-v2-baseline.yaml`, hash `6ca86844209e`. Package `monterey` 0.2.0. Facts come from `halalquant` 0.4.0. Papers 01–15 still open through `Research/sleeves/` (a shim over `monterey.legacy.sleeves`). A new paper uses the calls on this page.
+The live book is `books/fcf-sma-v2-baseline.yaml`, hash `6ca86844209e`. Package `monterey` 0.2.0. Facts come from `halalquant` 0.4.1. Papers 01–15 still open through `Research/sleeves/` (a shim over `monterey.legacy.sleeves`). A new paper uses the calls on this page.
 
 Scored window: **2020-01-02 → 2026-09-30**. Load from **2019-12-01** so the 200-day average exists on the first session. The mandate score is **Calmar** and **max drawdown**. Kill rules are in [`book-construction-status.md`](book-construction-status.md).
 

@@ -113,7 +113,7 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 | `ledgers/` | Official results, plus gitignored `experiments/` | Active |
 | `.github/workflows/main.yml` | Weekday automation | Active, see FUND.md |
 
-**Sister repo:** [`halalquant`](https://github.com/regional-specter/halalquant), pinned at v0.4.0. It owns data and Shariah facts. This repo owns strategy, simulation and operations. Locally it sits at `../halalquant`.
+**Sister repo:** [`halalquant`](https://github.com/regional-specter/halalquant), pinned at v0.4.1. It owns data and Shariah facts. This repo owns strategy, simulation and operations. Locally it sits at `../halalquant`.
 
 **Easy mistake:** `ops/pipeline.py` looks like the trading code, but production goes through `ops/fund.py` into `monterey/sim`. New behaviour belongs in `monterey/layers/`, or in the engine when it depends on cash, holdings or NAV.
 

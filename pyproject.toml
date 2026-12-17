@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Monterey Finance fund core: book specs, layers, one simulator, ledgers, diagnostics, research data."
 requires-python = ">=3.11"
 dependencies = [
-    "halalquant[cache] @ git+https://github.com/regional-specter/halalquant.git@v0.4.0",
+    "halalquant[cache] @ git+https://github.com/regional-specter/halalquant.git@v0.4.1",
     "numpy>=1.24",
     "pandas>=2.0",
     "pyarrow>=14.0",

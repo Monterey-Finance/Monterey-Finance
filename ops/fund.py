@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from monterey.data import from_frames, load_research_data
@@ -235,3 +236,91 @@ def data_from_lab(lab):
         end=lab.end,
         extras={"roic_history": lab.roic_history, "sue_events": lab.sue_events},
     )
+
+
+# ---------------------------------------------------------------- daily job
+
+class StaleBookError(RuntimeError):
+    """The daily job finished without the book reaching the latest priced session."""
+
+
+HISTORY_START = date(2020, 1, 2)
+MAX_DATA_LAG_SESSIONS = 3
+
+
+def latest_priced_session(as_of: date, symbol: str = "SPY") -> date | None:
+    """Last day on or before ``as_of`` with a ``symbol`` bar in the halalquant cache."""
+    from halalquant.database import LocalCache
+
+    dates = LocalCache(provider=None, filings=None).db.read_price_dates([symbol])
+    if dates is None or dates.empty:
+        return None
+    days = pd.to_datetime(dates["date"]).dt.date
+    days = days[days <= as_of]
+    return None if days.empty else days.max()
+
+
+def check_fresh(last_marked: date | None, last_priced: date | None, as_of: date) -> None:
+    """Raise unless the data reaches ``as_of`` (allowing holidays) and the ledger reaches the data."""
+    if last_priced is None:
+        raise StaleBookError("The cache has no SPY prices.")
+    lag = int(np.busday_count(last_priced, as_of))
+    if lag > MAX_DATA_LAG_SESSIONS:
+        raise StaleBookError(
+            f"Market data is stale: last SPY bar {last_priced}, session {as_of} ({lag} weekdays behind)."
+        )
+    if last_marked is None or last_marked < last_priced:
+        raise StaleBookError(f"The book is behind its data: last NAV {last_marked}, last SPY bar {last_priced}.")
+
+
+def record_replayed(ledger: Ledger, before: date | None, as_of: date, reason: str) -> dict | None:
+    """Label sessions marked by this run but earlier than ``as_of`` as replayed, not live."""
+    if ledger.nav.empty:
+        return None
+    days = pd.to_datetime(ledger.nav["date"]).dt.date
+    caught_up = days[(days < as_of) & ((days > before) if before else True)]
+    if caught_up.empty:
+        return None
+    entry = {
+        "start": caught_up.min().isoformat(),
+        "end": caught_up.max().isoformat(),
+        "sessions": int(len(caught_up)),
+        "reason": reason,
+        "recorded_at": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
+    }
+    ledger.manifest.setdefault("replayed", []).append(entry)
+    ledger.write(path=ledger.path)
+    return entry
+
+
+def _last_marked(ledger: Ledger | None) -> date | None:
+    if ledger is None or ledger.nav.empty:
+        return None
+    return pd.Timestamp(ledger.nav["date"].iloc[-1]).date()
+
+
+def daily_run(as_of: date | str | None = "today", *, refresh: bool = True, progress: bool = True) -> dict:
+    """The weekday job: fetch new facts, catch up and mark through ``as_of``, then prove it is current."""
+    from ops.data import refresh_facts, resolve_as_of
+
+    want = resolve_as_of(as_of)
+    before = _last_marked(load_live_ledger())
+    if refresh:
+        refresh_facts(want)
+    ledger = replay_book(HISTORY_START, want, refresh=True, progress=progress)
+    replayed = record_replayed(ledger, before, want, reason="catch-up after missed sessions")
+    session = run_live_session(want, refresh=False)
+    last_marked = _last_marked(load_live_ledger())
+    last_priced = latest_priced_session(want)
+    check_fresh(last_marked, last_priced, want)
+    return {
+        "as_of": want.isoformat(),
+        "previous_mark": None if before is None else before.isoformat(),
+        "last_marked": None if last_marked is None else last_marked.isoformat(),
+        "last_priced": None if last_priced is None else last_priced.isoformat(),
+        "replayed": replayed,
+        "session": session,
+        "path": str(ledger.path),
+        "hash": ledger.spec.hash(),
+        "last_nav": None if ledger.nav.empty else float(ledger.nav["nav"].iloc[-1]),
+    }

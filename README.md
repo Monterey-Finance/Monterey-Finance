@@ -12,7 +12,7 @@ Monterey Finance runs a **paper Halal equity book**. The mandate is steady growt
 One package, `monterey/`, is the fund. A YAML **BookSpec** names each layer (universe → screen → brain → construction → overlay → execution → accounting). **One simulator** steps every session the same way for live, replay, and notebooks. Every run writes the same parquet **ledger**. Ops, the desk, and research only read ledgers.
 
 ```text
-halalquant v0.4.0     PIT S&P 500, sectors, prices, dividends, filings
+halalquant v0.4.1     PIT S&P 500, sectors, prices, dividends, filings
         │
 monterey.data         ResearchData snapshot (gitignored, hash in the manifest)
         │
@@ -118,7 +118,7 @@ Layer-by-layer function reference for the fund (spec, layers, simulator, ledger,
 ## How the systems run
 
 ```bash
-pip install -e ".[dev]"                 # pins halalquant v0.4.0
+pip install -e ".[dev]"                 # pins halalquant v0.4.1
 
 python -m monterey run fcf-sma-v2-baseline --start 2020-01-02 --end 2026-09-30
 python -m monterey v2-baseline          # same run + diagnostics markdown

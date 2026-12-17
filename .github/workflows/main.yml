@@ -84,8 +84,7 @@ jobs:
           import sys
           from datetime import date
 
-          from ops.data import resolve_as_of
-          from ops.fund import replay_book, run_live_session
+          from ops.fund import daily_run, replay_book
 
           mode = os.environ.get("MODE") or "today"
           if mode == "replay":
@@ -95,16 +94,16 @@ jobs:
               start = date.fromisoformat(os.environ.get("REPLAY_START") or "2020-01-02")
               end = date.fromisoformat(end_text)
               ledger = replay_book(start, end, refresh=False, progress=True)
+              print(json.dumps({
+                  "path": str(ledger.path),
+                  "sessions": int(len(ledger.nav)),
+                  "hash": ledger.spec.hash(),
+                  "last_nav": None if ledger.nav.empty else float(ledger.nav["nav"].iloc[-1]),
+              }, default=str), flush=True)
           else:
-              as_of = resolve_as_of(os.environ.get("AS_OF") or "today")
-              ledger = replay_book(date(2020, 1, 2), as_of, refresh=True, progress=True)
-              print(json.dumps(run_live_session(as_of, refresh=False), default=str), flush=True)
-          print(json.dumps({
-              "path": str(ledger.path),
-              "sessions": int(len(ledger.nav)),
-              "hash": ledger.spec.hash(),
-              "last_nav": None if ledger.nav.empty else float(ledger.nav["nav"].iloc[-1]),
-          }, default=str), flush=True)
+              # Refreshes market data, catches up, marks the last completed session,
+              # and raises (failing the job) if NAV does not reach the latest SPY bar.
+              print(json.dumps(daily_run(os.environ.get("AS_OF") or "today"), default=str), flush=True)
           PY
 
       - name: Upload market cache

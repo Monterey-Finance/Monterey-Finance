@@ -5,6 +5,7 @@ from __future__ import annotations
 import pandas as pd
 
 from monterey.data import ResearchData
+from monterey.layers.universe import require_membership
 from monterey.spec import BookSpec
 
 
@@ -13,7 +14,7 @@ def screen(data: ResearchData, as_of, spec: BookSpec) -> pd.DataFrame:
     s = spec.screen
     return data.halal(
         as_of,
-        pit=bool(spec.universe["pit"]),
+        pit=require_membership(data, spec),
         sectors=bool(s["sectors"]),
         debt=float(s["debt"]),
         cash=float(s["cash"]),

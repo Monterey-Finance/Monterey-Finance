@@ -185,7 +185,7 @@ These are the keys `replace` accepts. Defaults are the v2 book unless a row says
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `index` | `"sp500"` | Index name passed to the data layer. |
-| `pit` | `True` | `True`: members on that date. `False`: the snapshot’s end-date list, pasted onto every past date. |
+| `pit` | `True` | `True`: members on that date. `False`: the snapshot’s end-date list, pasted onto every past date. A `pit: true` book raises `MissingMembershipError` (`monterey/layers/universe.py`) when the data has no membership stints, instead of falling back to today’s list. |
 
 #### `screen`
 
@@ -899,6 +899,18 @@ from ops.live_rules import LIVE_BOOK, live_spec
 LIVE_BOOK   # "fcf-sma-v2-baseline"
 spec = live_spec()   # YAML plus ops/state/rules_overlay.json if present
 ```
+
+### `daily_run`
+
+```python
+from ops.fund import daily_run
+
+daily_run(as_of="today", refresh=True, progress=True) -> dict
+```
+
+What the weekday workflow calls. `refresh_facts(as_of)` downloads new prices, dividends, filings and membership; `replay_book(2020-01-02, as_of, refresh=True)` catches up any missed sessions; `run_live_session(as_of)` writes the audit event. Sessions caught up before `as_of` are appended to `manifest.json` → `replayed` (`start`, `end`, `sessions`, `reason`). Finally `check_fresh` raises `StaleBookError`, failing the job, if the last SPY bar is more than 3 weekdays before `as_of` or the last NAV row is earlier than the last SPY bar.
+
+`as_of="today"` (in every `ops` command) resolves through `ops.data.last_completed_session`: the latest weekday whose 16:00 New York close was at least 30 minutes ago. Holidays are skipped later because SPY has no bar.
 
 ### `run_live_session`
 

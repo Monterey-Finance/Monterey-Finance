@@ -124,7 +124,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add books ops/state/nav.csv ops/state/account.json 2>/dev/null || true
+          git add books ops/state/nav.csv ops/state/account.json ops/state/audit.jsonl 2>/dev/null || true
           find ledgers \( -name spec.yaml -o -name manifest.json -o -name nav.parquet -o -name diagnostics.json \) \
             | xargs -r git add -f
           if git diff --staged --quiet; then
@@ -132,5 +132,5 @@ jobs:
             exit 0
           fi
           git commit -m "Mark paper NAV"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

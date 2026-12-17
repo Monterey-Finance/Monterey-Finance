@@ -1,6 +1,6 @@
 # FUND: operations and pipeline
 
-**Last verified against code and CI logs:** 2026-12-15 (commit `d94ff732`)
+**Last verified against code and CI logs:** 2026-12-17 (commit `5660280b`)
 
 How the paper book runs, its current state, and what is being worked on. For goals, principles and the code map, read [CONTEXT.md](CONTEXT.md). For function signatures, read [docs/fund.md](docs/fund.md).
 
@@ -12,13 +12,13 @@ How the paper book runs, its current state, and what is being worked on. For goa
 | --- | --- |
 | Capital | Paper only, $1,000,000 start |
 | Live book | `fcf-sma-v2-baseline`, hash `6ca86844209e` |
-| Last marked session | **2026-09-30**, NAV **$2,044,321.69** |
-| Automation | Runs on weekdays and reports success, but **has not marked a new session since** |
-| Tests | 61 pass, 1 fails (issue 4) |
+| Last marked session | **2026-12-16**, NAV **$1,755,450.55**, all in cash since the 7 December open (switch off) |
+| Automation | Restarted 2026-12-17. Downloads new data, marks the last completed session, and fails the job when NAV is behind |
+| Tests | 76 pass, 1 fails (issue 4) |
 
-> **The paper fund is stalled.** About 50 trading sessions are missing. The daily "Mark paper NAV" commits change only tiny rounding digits in `diagnostics.json`. See issue 1.
+> **Restarted on 2026-12-17.** The 28–30 September marks CI made without membership data were replaced. Sessions from 2026-09-28 to 2026-12-15 were caught up on 2026-12-17 and are listed under `replayed` in the ledger's `manifest.json`. The first forward session marked by the job itself is 2026-12-16.
 
-The NAV history from 2020 to September 2026 is a **replay of past data**, not a live track record.
+The NAV history from 2020 to 2026-12-15 is a **replay of past data**, not a live track record.
 
 ---
 
@@ -77,10 +77,14 @@ The stock list rebuilds when a new month-end fundamentals snapshot arrives. The 
 22:30 UTC, Mon–Fri (GitHub often starts it hours late)
   1. Install the package
   2. Download the halalquant cache and ledgers from Cloudflare R2
-  3. replay_book(2020-01-02 → today)     catches up any missing sessions
-  4. run_live_session(today)
-  5. Upload the cache and ledgers to R2
-  6. Commit spec, manifest, NAV, diagnostics and account to main
+  3. ops.fund.daily_run("today")
+       "today" = last weekday whose New York close has settled (16:30 ET)
+       refresh_facts           new prices, dividends, filings, weekly membership
+       replay_book             catches up missed sessions, labelled "replayed"
+       run_live_session        audit event
+       check_fresh             fails the job if NAV trails the last SPY bar
+  4. Upload the cache and ledgers to R2 (only if step 3 passed)
+  5. Commit spec, manifest, NAV, diagnostics and account to main
 ```
 
 ### Where the records live
@@ -113,19 +117,17 @@ pytest monterey/tests ops/tests desk/tests
 
 ## 5. Known issues
 
-Found by reading the code and CI logs on 2026-12-15. None is fixed yet.
+Found by reading the code and CI logs on 2026-12-15. Issues 1–3 were fixed on 2026-12-17; the rest are open.
 
 ### Blocking
 
-**1. The automation never refreshes market data.**
-The workflow calls `replay_book(..., refresh=True)`, but there `refresh` only rebuilds the local snapshot from the existing cache. The function that downloads new data, `refresh_facts()`, runs only from `run_live_session(refresh=True)`, and the workflow passes `False`. No new prices means no new sessions, and the job still exits green.
-*Likely fix:* call `refresh_facts` before loading data in `replay_book`, and fail the job when the last marked session is stale.
+**1–3. Fixed on 2026-12-17** (commit `2404f43b`).
+- *No data refresh:* the job now calls `refresh_facts` through `ops.fund.daily_run`. halalquant v0.4.1 also stopped leaving out the last day of every price request: yfinance treats `end` as exclusive.
+- *No membership data on R2:* the full cache, with 1,244 membership records, is on R2. A `pit: true` book raises `MissingMembershipError` instead of falling back to today's list.
+- *Wrong date:* "today" resolves to the last completed session in New York time.
+- *Silent stalls:* `check_fresh` fails the job when the data or the NAV is behind.
 
-**2. The cloud cache has no point-in-time index membership.**
-CI logs say: "No membership stints in the cache… using today's list." It loads 503 symbols; the local v2 snapshot has 624. Fixing issue 1 alone could resume the book on the wrong universe under the v2 hash. Put the complete cache on R2, and make a `pit: true` book refuse to run without membership data.
-
-**3. Late runs can use the wrong date.**
-"Today" is the date the job starts. Recent runs started anywhere from 17:46 UTC to the following midday, including a Saturday. Once data refreshes, a run during US market hours could mark an unfinished day. Resolve "today" to the last *completed* session.
+Until five weekdays in a row are marked unattended, check that each run moved the NAV date.
 
 ### Important
 
@@ -148,7 +150,7 @@ CI logs say: "No membership stints in the cache… using today's list." It loads
 
 ### Housekeeping
 
-- Local position, order and fill tables end on 2026-09-25; NAV ends on 2026-09-30. The trading and concentration sections of `diagnostics.json` cover only a few days.
+- Before 2026-12-17, R2 held only the 28–30 September position, order and fill rows, so CI's `diagnostics.json` covered only a few days. The full tables are now on R2. The previous bucket contents were backed up locally on 2026-12-17.
 - Sector labels are inconsistent ("technology" and "information technology", "healthcare" and "health care"), which would weaken a sector cap.
 - `ops/runs/` (229 MB) and `__pycache__` files are tracked in git.
 - Outdated documents: `Research/README.md` lists papers 21–26 as queued, though they have been run. The PRD describes the old `ops/runs/` file layout.
@@ -198,7 +200,7 @@ idea → notebook changes ONE layer → ledgers/experiments/ → kill rules + Ca
 
 ## 7. Next steps
 
-The month-by-month plan is in [ROADMAP-2027.md](ROADMAP-2027.md). First up, in December 2026: fix issues 1–3 so the paper book marks real sessions again, then catch up from 1 October.
+The month-by-month plan is in [ROADMAP-2027.md](ROADMAP-2027.md). Issues 1–3 are fixed and the book is caught up. December's remaining test: 5 weekdays in a row marked with no manual help. Next, in January: issues 4 and 5.
 
 ---
 
@@ -223,6 +225,7 @@ Newest first. Record changes to the live book, pipeline or status.
 
 | Date | Change |
 | --- | --- |
+| 2026-12-17 | Issues 1–3 fixed. CI's 28–30 Sept marks replaced. Caught up 56 sessions on point-in-time data; NAV $1,755,451 on 2026-12-16 (25 Sept–16 Dec: book −14.9%, SPUS −13.5%). Cache and full ledger uploaded to R2. halalquant v0.4.1 |
 | 2026-12-15 | Target changed to beating SPUS consistently. Roadmap added. Missing data for former index members recorded |
 | 2026-12-15 | File created from a full code and CI review. Found the paper book stalled since 2026-09-30 |
 | 2026-11-03 | Verdicts recorded for papers 16 and 18–25 |

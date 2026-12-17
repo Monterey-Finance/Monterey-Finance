@@ -115,13 +115,13 @@ The order matters. Optimising position sizes is wasted effort if the stock list 
 Paper results on new data are the one thing you cannot create later. Each stalled month is lost evidence.
 
 **Must**
-- [ ] Make the daily job download new market data (issue 1)
-- [ ] Put S&P 500 membership history in the cloud cache, and refuse to run without it (issue 2)
-- [ ] Always use the last *completed* trading day (issue 3)
-- [ ] Make the job fail visibly when NAV is out of date
-- [ ] Catch up from 1 October 2026, and label those sessions "replayed", not "live"
+- [x] Make the daily job download new market data (issue 1)
+- [x] Put S&P 500 membership history in the cloud cache, and refuse to run without it (issue 2)
+- [x] Always use the last *completed* trading day (issue 3)
+- [x] Make the job fail visibly when NAV is out of date
+- [x] Catch up from 1 October 2026, and label those sessions "replayed", not "live"
 
-**Done when:** 5 trading days in a row are marked with no manual help.
+**Done when:** 5 trading days in a row are marked with no manual help. *(Fixes landed 2026-12-17; counting from the 17 December session.)*
 
 ## January: safety and trusted data · about 60 hours
 

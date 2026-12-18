@@ -154,7 +154,7 @@ Until five weekdays in a row are marked unattended, check that each run moved th
 - Before 2026-12-17, R2 held only the 28–30 September position, order and fill rows, so CI's `diagnostics.json` covered only a few days. The full tables are now on R2. The previous bucket contents were backed up locally on 2026-12-17.
 - Sector labels are inconsistent ("technology" and "information technology", "healthcare" and "health care"), which would weaken a sector cap.
 - `ops/runs/`, `__pycache__`, `.DS_Store` and egg-info files were removed from git on 2026-12-18. The history still holds them, so a fresh clone is not yet smaller.
-- Outdated documents: `Research/README.md` lists papers 21–26 as queued, though they have been run. The PRD and `Backend & Operations/README.md` describe the removed `ops/runs/` layout and CLI commands.
+- Outdated documents: `Research/README.md` lists papers 21–26 as queued, though they have been run. `Backend & Operations/PRD.md` still describes the removed `ops/runs/` layout and `nav.csv`. The two READMEs were brought up to date on 2026-12-18.
 
 ---
 

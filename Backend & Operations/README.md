@@ -28,15 +28,15 @@ Strategy lives in a YAML **BookSpec**. Market facts live in **halalquant**. Exec
 Live, replay, and notebooks share one path. A signal decided at close `t` never earns day `t`.
 
 ```text
-halalquant v0.4.0
+halalquant v0.4.1
     PIT membership, sectors, open/close/adj, dividends, 10-Q/10-K events
         │
 monterey.data          freeze a snapshot under data/snapshots/<hash>/
         │
 books/<id>.yaml        BookSpec (hash stamped on every ledger)
         │
-layers                 universe → screen (sector + AAOIFI) → brain
-                       → construction (cap, name/sector lids)
+layers                 universe → screen (sector + AAOIFI) → brain (rank only)
+                       → construction (cap weight, name/sector caps, share classes)
                        → overlay (SPY 200-day) → execution → accounting
         │
 monterey.sim           daily engine: ex-date dividends, next-open fills
@@ -72,13 +72,13 @@ ledgers/<book>/<hash>/
 | --- | --- |
 | Universe | S&P 500, point-in-time |
 | Screen | Excluded activities + debt/cash/recv 30/30/70 |
-| Brain | `fcf_quality`, keep quantile 0.5, min 20 |
-| Construction | Cap weight, 10% name cap, no sector cap |
+| Brain | `fcf_quality`, keep quantile 0.5, min 20; ranks the names the screen passed |
+| Construction | Cap weight, 10% name cap, one share class per company, no sector cap |
 | Overlay | SPY 200-day SMA → 0% invested when off |
 | Execution | `daily_to_target`, min trade $100, next-open |
 | Accounting | $1M start, dividends on, 10 bp, purify on ex-date |
 
-ROIC, SUE, dual-momentum, and high-beta stay out of the traded book (`FORBIDDEN_SLEEVES`). Change a live field only through `ops rules propose` / `confirm` (audit log + overlay JSON). That bumps the spec hash; a new ledger folder starts.
+The live path loads no `monterey/legacy` code. The research brains (ROIC, SUE, dual-momentum, high-beta, FCF layers) live in `monterey/layers/signals/research_brains.py` and load only when a spec names one. ROIC, SUE, dual-momentum, and high-beta stay out of the traded book (`FORBIDDEN_SLEEVES`). Change a live field only through `ops rules propose` / `confirm` (audit log + overlay JSON). That bumps the spec hash; a new ledger folder starts.
 
 **Archived v1** (`ledgers/fcf-sma-v1/`): today’s 503 names, no sector screen, no dividend credit, no costs. Frozen. New research is judged against **v2**, not v1.
 
@@ -93,9 +93,10 @@ pip install -e ".[dev]"
 
 python -m ops run --as-of today              # refresh + one session
 python -m ops run --as-of today --skip-refresh
-python -m ops run --as-of today --targets-only   # old SleeveBook path, no trade
+python -m ops run --as-of today --no-persist     # print only, write nothing
 python -m ops replay --start 2020-01-02 --end 2026-09-30
 python -m ops health
+python -m ops audit list
 python -m ops rules propose --actor ada --reason "…" --name-cap 0.08
 python -m ops rules confirm --id <proposal> --actor ada
 
@@ -104,7 +105,7 @@ python -m monterey v2-baseline
 python -m desk
 ```
 
-`ops run` loads the live spec, steps `monterey.sim` for that date, writes the ledger, mirrors `ops/state/nav.csv` / `account.json`, and skips if the day is already marked or the account is halted.
+`ops run` loads the live spec, steps `monterey.sim` for that date, writes the ledger, updates `ops/state/account.json`, and skips if the day is already marked or the account is halted.
 
 ### What is official
 
@@ -114,10 +115,10 @@ python -m desk
 | `ledgers/.../diagnostics.json` | Attribution, switch cost, concentration, compliance |
 | `ledgers/.../spec.yaml` | Exact rules for that run |
 | `ops/state/account.json` | Paper cash, shares, pending, halt |
-| `ops/state/nav.csv` | Cutover mirror for older readers |
+| `ops/state/audit.jsonl` | Audit log: rule proposals, confirms, notes |
 | `ops/state/rules_overlay.json` | Confirmed spec edits |
 
-Git commits spec, `nav.parquet`, `diagnostics.json`, and the nav CSV. Positions/orders/fills/cashflows/events sync to R2. Per-day `ops/runs/<day>/` folders are no longer the production store.
+Git commits `spec.yaml`, `manifest.json`, `nav.parquet`, `diagnostics.json`, `account.json` and `audit.jsonl`. Positions/orders/fills/cashflows/events sync to R2.
 
 Weekday Action (22:30 UTC): `pip install -e .` → cache from R2 → catch-up replay of the live book → commit the git files → upload ledgers and cache.
 
@@ -129,7 +130,7 @@ Offline tests: `pytest monterey/tests ops/tests desk/tests`.
 
 `python -m desk` is the operator terminal. It does not trade.
 
-- Loads the live ledger if present, else the last `ops/state` snapshot.
+- Loads the live ledger; the halt flag comes from `ops/state/account.json`.
 - `[` / `]` cycle `ledgers/` (live v2, archived v1, experiments).
 - Holdings marked at the **session close**, with a screen reason (sector / ratios).
 - Rules panel comes from **that ledger’s spec**, not from live code.
@@ -146,7 +147,7 @@ Investor and operator **product** shells (Geist, white/black) are still specifie
 3. Promote with `ops rules propose` (allowed keys: name cap, throttle, drift band, sector cap, confirm days, …).
 4. After confirm, the next live session uses the new hash.
 
-October sprints 16–20 (throttle, PIT effect, execution, FCF layers, concentration) are the current queue. See the root [`README.md`](../README.md).
+Sprint papers live under `Research/papers/` (16 onward). See the root [`README.md`](../README.md).
 
 ---
 

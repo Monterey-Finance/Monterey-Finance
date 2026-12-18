@@ -27,10 +27,10 @@ ledgers/<book>/<spec_hash>/
         │
         ├── ops          live/replay shadow fund
         ├── desk         Bloomberg-style TUI (ledger picker, Diagnostics, Compare)
-        └── notebooks    October sprints 16–20, scored against v2 baseline
+        └── notebooks    sprint papers 16 onward, scored against v2 baseline
 ```
 
-There is no second backtest engine. `Research/sleeves` is a shim over `monterey.legacy.sleeves` so papers 01–15 still open.
+There is no second backtest engine. The live path loads no `monterey/legacy` code. Legacy stays only for the research brains (`signals/research_brains.py`, loaded when a spec names one) and for `Research/sleeves`, a shim so papers 01–15 still open.
 
 <div>
 <img width="500" align="left" alt="image" src="https://github.com/user-attachments/assets/c6e78a0d-0e5f-44f8-b33c-c5d965222ab8"  />
@@ -39,8 +39,8 @@ The engine **calls** these. They do not call each other in a big chain on their 
 
 - **Universe** — `members()`: PIT S&P 500, or today’s list if `pit: false`. No Halal yet.
 - **Screen** — `screen()`: same membership plus a verdict per name (`is_compliant`, `reason`). Banned activities, debt/cash/receivables lines. `watch_list()` is ops-only (near the line, not a sell).
-- **Brain** — `run_brain()`: among the screened set, a table of `symbol / score / market_cap`. **No weights. No cash. No SMA.** Live brain is `fcf_quality` (top half by FCF/sales).
-- **Construction** — `build_weights()`: that table → weights that **sum to 1**. This is “the fully invested book.”
+- **Brain** — `run_brain()`: among the screened set, a table of `symbol / score / market_cap`. **No weights. No cash. No SMA. No Halal check of its own:** it only ranks names the screen passed. Live brain is `fcf_quality` (top half by FCF/sales, min 20).
+- **Construction** — `build_weights()`: that table → weights that **sum to 1**, with the name cap, sector cap and one share class per company (GOOG/GOOGL). This is “the fully invested book.”
 - **Overlay** — `regime()`: one number per day, `exposure` in `[0, 1]`. SMA on → 1. SMA off → `off_exposure` (0 for v2). The engine then does `target = weight × exposure`. Cash is not a second stock list; it is leftover NAV.
 - **Execution** — `plan_orders` / `fill_orders`: “we hold X shares, we want Y% of NAV.” Whole shares, skip tiny trades, sells before buys, 10 bp off cash. *Planning* happens at the close; *filling* happens at the next open (that is the engine’s timing, not a separate layer clock).
 - **Accounting** — `settle_dividends()`: cash in for the dividend, cash out for the impure slice. Not part of “who do we own.”
@@ -111,6 +111,8 @@ October sprints (notebooks under `Research/papers/16–20`):
 | 19 | FCF layers: conversion, then stability, then yield |
 | 20 | Sector cap and tighter name cap vs the IT-heavy book |
 
+Later papers (21 onward) are listed in [`Research/README.md`](Research/README.md).
+
 A winner becomes a spec proposal (`python -m ops rules propose …`) and, after audit confirm, the live v3 book.
 
 Layer-by-layer function reference for the fund (spec, layers, simulator, ledger, ops, desk): [`docs/fund.md`](docs/fund.md). Research notebooks use [`Research/pipeline.md`](Research/pipeline.md).
@@ -127,7 +129,7 @@ python -m ops replay --start 2020-01-02 --end 2026-09-30
 python -m desk                          # TUI; [ ] cycle ledgers; 6 diagnostics, 7 compare
 ```
 
-Weekday GitHub Action: refresh cache → replay/catch up the live spec → commit `spec.yaml`, `nav.parquet`, `diagnostics.json` → bulk parquet to R2.
+Weekday GitHub Action: refresh cache → replay/catch up the live spec → commit `spec.yaml`, `nav.parquet`, `diagnostics.json` and the paper account → bulk parquet to R2.
 
 Ledger layout: `ledgers/<book_id>/<spec_hash>/` (`nav`, `positions`, `orders`, `fills`, `cashflows`, `events`, plus `spec.yaml` and `diagnostics.json`). Git keeps spec + NAV + diagnostics; the rest is R2.
 

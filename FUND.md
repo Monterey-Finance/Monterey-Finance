@@ -14,7 +14,7 @@ How the paper book runs, its current state, and what is being worked on. For goa
 | Live book | `fcf-sma-v2-baseline`, hash `6ca86844209e` |
 | Last marked session | **2026-12-16**, NAV **$1,755,450.55**, all in cash since the 7 December open (switch off) |
 | Automation | Restarted 2026-12-17. Downloads new data, marks the last completed session, and fails the job when NAV is behind |
-| Tests | 66 pass, 1 fails (issue 4) |
+| Tests | 68 pass |
 
 > **Restarted on 2026-12-17.** The 28–30 September marks CI made without membership data were replaced. Sessions from 2026-09-28 to 2026-12-15 were caught up on 2026-12-17 and are listed under `replayed` in the ledger's `manifest.json`. The first forward session marked by the job itself is 2026-12-16.
 
@@ -95,8 +95,7 @@ The stock list rebuilds when a new month-end fundamentals snapshot arrives. The 
 | Exact rules used | `ledgers/<book>/<hash>/spec.yaml` |
 | State to resume from | `manifest.json` → `state`, same folder |
 | Positions, orders, fills, cashflows, events | Same folder; on R2, not in git |
-| Paper account, audit log | `ops/state/account.json`, `audit.jsonl` |
-| NAV copy for older readers | `ops/state/nav.csv` |
+| Paper account (mirror of the ledger state, plus the kill switch), audit log | `ops/state/account.json`, `audit.jsonl` |
 
 ### Commands
 
@@ -131,7 +130,7 @@ Until five weekdays in a row are marked unattended, check that each run moved th
 
 ### Important
 
-**4. The v1 parity test is broken.** It compares v1 with `ops/state/nav.csv`, which now mirrors v2. It should read the archived v1 ledger. Until then the engine has no working parity check.
+**4. Fixed 2026-12-18: the v1 parity test.** It now reads the archived v1 ledger (`ledgers/fcf-sma-v1/b4ea8f76159c`) and passes. The `ops/state/nav.csv` mirror it used to read was removed.
 
 **5. The safety halt is not wired to production.** The check that halts on mismatched holdings, missing prices or negative cash exists only in the older path. `ops/fund.py` respects a halt but never raises one.
 
@@ -145,6 +144,8 @@ Until five weekdays in a row are marked unattended, check that each run moved th
 **7. No paper deposits, withdrawals or monthly contributions.** The old `ops cash` and `ops contribute` commands never reached the live ledger, so they were removed on 2026-12-18. Adding money would need a cash-flow input to `monterey.sim`.
 
 **8. No broker connection.** The production path fills orders in the simulator only. The old Alpaca paper client was connected only to the removed session path; it was deleted on 2026-12-18 and can be recovered from commit `6d1d37dc` (`ops/alpaca.py`, `ops/venues.py`).
+
+**10. Fixed 2026-12-18: stale positions in `account.json`.** When the book went to all cash, the account mirror kept its last 124 positions. The next run rewrites it correctly.
 
 **9. Nearly half the companies that left the index have no data.** Of 121 that left since 2020, 57 have no prices or ratios in the v2 snapshot, so the book could never buy them. That is 52 of 505 index members in January 2020, falling to 4 in January 2026. Examples: ATVI, TWTR, XLNX, ANSS, HES. Some were bought at a premium and some failed, so the effect on results could go either way. Treat the early years of every backtest as approximate.
 

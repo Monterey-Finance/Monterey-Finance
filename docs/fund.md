@@ -75,7 +75,7 @@ ops/
 desk/                          TUI. Reads ledgers. Does not trade.
 ledgers/<book id>/<spec hash>/ official NAV and holdings for that hash
 data/snapshots/<hash>/         frozen market facts (gitignored)
-ops/state/                     paper account, halt, audit, rules overlay, nav.csv mirror
+ops/state/                     paper account (ledger mirror + kill switch), audit log, rules overlay
 ```
 
 `monterey.legacy.sleeves` is the frozen selector and weighting code that some brains still call. Do not add new live behaviour there. Put new live behaviour in `monterey/layers/` and, if the decision needs cash, shares, or NAV mid-session, in `monterey/sim/engine.py`.
@@ -116,7 +116,7 @@ python -m desk
 
 `python -m monterey run` loads the YAML, loads market facts, steps every session, writes `ledgers/<id>/<hash>/`, and writes `diagnostics.json`.
 
-`python -m ops run` loads the live spec (plus any confirmed overlay in `ops/state/rules_overlay.json`), steps that one date, writes the same ledger layout, mirrors `ops/state/nav.csv` and `ops/state/account.json`, and skips the day if it is already marked or the account is halted.
+`python -m ops run` loads the live spec (plus any confirmed overlay in `ops/state/rules_overlay.json`), steps that one date, writes the same ledger layout, mirrors `ops/state/account.json`, and skips the day if it is already marked or the account is halted.
 
 `python -m ops replay` walks a date range on `monterey.sim`, resuming from the last marked session when a ledger already exists.
 
@@ -919,10 +919,10 @@ What the weekday workflow calls. `refresh_facts(as_of)` downloads new prices, di
 ```python
 from ops.fund import run_live_session
 
-run_live_session(as_of="today", refresh=False, persist=True, venue="local") -> dict
+run_live_session(as_of="today", refresh=False, capital=1_000_000, persist=True) -> dict
 ```
 
-Resolve the date. Optionally refresh the `halalquant` cache. Skip if the paper account is halted, if the date is not a market session, or if that date is already on the ledger. Load or create `SimState` from the live ledger’s manifest. Call `Simulator.step`. Append and write the ledger. Mirror `ops/state/account.json` and `ops/state/nav.csv`. Append an audit event.
+Resolve the date. Optionally refresh the `halalquant` cache. Skip if the paper account is halted, if the date is not a market session, or if that date is already on the ledger. Load or create `SimState` from the live ledger’s manifest. Call `Simulator.step`. Append and write the ledger. Mirror `ops/state/account.json`. Append an audit event.
 
 ### `replay_book`
 
@@ -970,7 +970,6 @@ There are no paper deposits, withdrawals or contributions. The old commands neve
 | `ledgers/.../diagnostics.json` | Attribution, switch cost, concentration, compliance |
 | `ledgers/.../spec.yaml` | Exact rules for that run |
 | `ops/state/account.json` | Paper cash, shares, pending, halt |
-| `ops/state/nav.csv` | Cutover mirror for older readers |
 | `ops/state/rules_overlay.json` | Confirmed spec edits |
 
 ---

@@ -22,4 +22,4 @@ dev = ["pytest>=8", "textual>=0.60", "rich>=13"]
 
 [tool.setuptools.packages.find]
 include = ["monterey*", "ops*", "desk*"]
-exclude = ["ops.runs*", "ops.state*"]
+exclude = ["ops.state*"]

@@ -17,18 +17,12 @@ def main(argv=None) -> int:
     run.add_argument("--end", default="2026-09-30")
     run.add_argument("--mode", default="replay")
     run.add_argument("--no-write", action="store_true")
-    sub.add_parser("archive-v1", help="Copy ops/state/nav.csv into a monterey ledger folder.")
     sub.add_parser("v2-baseline", help="Run fcf-sma-v2-baseline and write Research/diagnostics/v2-baseline.md.")
     sub.add_parser("write-sprints", help="Write Research/papers/16–20 notebooks.")
     sprint = sub.add_parser("sprint", help="Run one October sprint (16–20) against v2 baseline.")
     sprint.add_argument("number", choices=["16", "17", "18", "19", "20"])
     args = parser.parse_args(argv)
 
-    if args.cmd == "archive-v1":
-        from ops.fund import archive_v1_ledger
-
-        print(archive_v1_ledger())
-        return 0
     if args.cmd == "v2-baseline":
         from monterey.research import run_v2_baseline
 

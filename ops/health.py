@@ -1,56 +1,54 @@
-"""Risk figures from the paper NAV ledger. A short series stays blank."""
+"""Risk figures from the live NAV ledger. A short series stays blank."""
 
 from __future__ import annotations
 
 import math
-from pathlib import Path
 
 import pandas as pd
-
-from ops.paths import STATE
 
 MIN_SESSIONS = 20
 RF_ANNUAL = 0.02
 
 
-def health_report(
-    nav: pd.DataFrame | None = None,
-    *,
-    root: Path | None = None,
-    benchmark: pd.DataFrame | None = None,
-) -> dict:
-    try:
-        from ops.fund import load_live_ledger
+def health_report(nav: pd.DataFrame | None = None, *, benchmark: pd.DataFrame | None = None) -> dict:
+    """Risk figures for the live ledger, or for a given ``as_of`` / ``nav`` frame."""
+    if nav is None:
+        return _live_report()
+    return _frame_report(nav, benchmark)
 
-        ledger = load_live_ledger()
-        if ledger is not None and not ledger.nav.empty and nav is None:
-            from monterey.diagnostics.performance import relative, stats
 
-            values = ledger.nav_series()
-            report = {
-                "window": f"{values.index[0].date()} to {values.index[-1].date()}",
-                "n_sessions": int(len(values)),
-                "sessions_required": MIN_SESSIONS,
-                **{k: stats(values).get(k) for k in ("max_drawdown", "sharpe", "sortino", "var_95", "cvar_95")},
-                "beta_spus": None,
-                "beta_spy": None,
-                "tracking_error_spus": None,
-                "alpha_spus": None,
-                "confidence": 0.95,
-            }
-            diag = ledger.diagnostics()
-            benches = diag.get("benchmarks") or {}
-            if "SPUS" in benches:
-                rel = benches["SPUS"].get("relative") or {}
-                report["beta_spus"] = rel.get("beta")
-                report["tracking_error_spus"] = rel.get("tracking_error")
-                report["alpha_spus"] = rel.get("alpha")
-            if "SPY" in benches:
-                report["beta_spy"] = (benches["SPY"].get("relative") or {}).get("beta")
-            return report
-    except Exception:
-        pass
-    frame = nav if nav is not None else _read_nav(root)
+def _live_report() -> dict:
+    from monterey.diagnostics.performance import stats
+    from ops.fund import load_live_ledger
+
+    ledger = load_live_ledger()
+    if ledger is None or ledger.nav.empty:
+        return _empty("no live ledger")
+    values = ledger.nav_series()
+    report = {
+        "window": f"{values.index[0].date()} to {values.index[-1].date()}",
+        "n_sessions": int(len(values)),
+        "sessions_required": MIN_SESSIONS,
+        **{k: stats(values).get(k) for k in ("max_drawdown", "sharpe", "sortino", "var_95", "cvar_95")},
+        "beta_spus": None,
+        "beta_spy": None,
+        "tracking_error_spus": None,
+        "alpha_spus": None,
+        "confidence": 0.95,
+    }
+    benches = ledger.diagnostics().get("benchmarks") or {}
+    if "SPUS" in benches:
+        rel = benches["SPUS"].get("relative") or {}
+        report["beta_spus"] = rel.get("beta")
+        report["tracking_error_spus"] = rel.get("tracking_error")
+        report["alpha_spus"] = rel.get("alpha")
+    if "SPY" in benches:
+        report["beta_spy"] = (benches["SPY"].get("relative") or {}).get("beta")
+    return report
+
+
+def _frame_report(nav: pd.DataFrame, benchmark: pd.DataFrame | None) -> dict:
+    frame = nav
     if frame is None or frame.empty or "nav" not in frame.columns:
         return _empty("no NAV rows")
     frame = frame.copy()
@@ -91,13 +89,6 @@ def health_report(
                 report["tracking_error_spus"] = _tracking_error(aligned["fund"], aligned["spus"])
                 report["alpha_spus"] = _alpha(aligned["fund"], aligned["spus"], report["beta_spus"])
     return report
-
-
-def _read_nav(root: Path | None) -> pd.DataFrame:
-    path = (root or STATE) / "nav.csv"
-    if not path.exists():
-        return pd.DataFrame()
-    return pd.read_csv(path)
 
 
 def _empty(reason: str) -> dict:

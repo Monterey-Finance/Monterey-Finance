@@ -175,7 +175,7 @@ class Performance(Static):
                     right_value,
                 )
             )
-        reason = desk.halt_reason or desk.sma_reason or desk.reconcile_reason
+        reason = desk.halt_reason or desk.sma_reason
         if reason:
             lines.append(Text(""))
             lines.append(Text(reason, style=RED if desk.halted else MUTED))
@@ -412,8 +412,6 @@ class Tape(Static):
             (" · ", MUTED),
             (state, state_style),
             (" · ", MUTED),
-            (desk.venue.upper(), BLUE),
-            (" · ", MUTED),
             (f"{invested_pct:.1f}%", INK),
         )
         bar_width = max(8, width - flags.cell_len - 1)
@@ -585,10 +583,9 @@ class DeskApp(App):
         Binding("q", "quit", "Quit"),
     ]
 
-    def __init__(self, desk: Desk | None = None, state=None, runs=None) -> None:
+    def __init__(self, desk: Desk | None = None, state=None) -> None:
         super().__init__()
         self._state = state
-        self._runs = runs
         self.desk = desk
         self.compare = None
         self._ledgers: list = []
@@ -624,8 +621,6 @@ class DeskApp(App):
                         yield DataTable(id="activity-table", cursor_type="row", zebra_stripes=True)
                     with Panel("Halal lines"):
                         yield DataTable(id="ratio-table", cursor_type="row", zebra_stripes=True)
-                    with Panel("Cash path"):
-                        yield DataTable(id="cash-table", cursor_type="row", zebra_stripes=True)
             with TabPane("System", id="system"):
                 with Horizontal(id="grid"):
                     with Vertical():
@@ -650,7 +645,7 @@ class DeskApp(App):
 
     def on_mount(self) -> None:
         if self.desk is None:
-            self.desk = load_desk(self._state, self._runs)
+            self.desk = load_desk(self._state)
         self._refresh_ledger_list()
         for table in self.query(DataTable):
             table.cell_padding = 1
@@ -665,7 +660,7 @@ class DeskApp(App):
         self.query_one("#find", Input).focus()
 
     def action_reload(self) -> None:
-        self.desk = load_desk(self._state, self._runs, ledger=getattr(self.desk, "source", None) if self.desk and str(self.desk.source).endswith(tuple("0123456789abcdef")) else None)
+        self.desk = load_desk(self._state, ledger=getattr(self.desk, "source", None) if self.desk and str(self.desk.source).endswith(tuple("0123456789abcdef")) else None)
         self._refresh_ledger_list()
         self._fill()
         self.query_one("#tape", Tape).refresh()
@@ -897,7 +892,6 @@ class DeskApp(App):
         assert desk is not None
         activity = self.query_one("#activity-table", DataTable)
         ratios = self.query_one("#ratio-table", DataTable)
-        cash = self.query_one("#cash-table", DataTable)
         _columns(activity, [("WHEN", 12), ("TYPE", 12), ("SYM", 8), ("AMOUNT", 14), ("DETAIL", 22)])
         source = desk.activity or [
             {
@@ -934,19 +928,6 @@ class DeskApp(App):
                 _text(_pct(row.receivables_ratio, digits=1)),
                 _screen(row.screen),
                 key=row.symbol,
-            )
-        _columns(cash, [("STEP", 12), ("SYM", 8), ("SIDE", 6), ("AMOUNT", 14), ("CASH", 14)])
-        for row in desk.cash_path:
-            symbol = str(row.get("symbol") or "")
-            if self._query and symbol and self._query.upper() not in symbol.upper():
-                continue
-            side = str(row.get("side") or "")
-            cash.add_row(
-                _text(str(row.get("step") or ""), MUTED),
-                _text(symbol or "·"),
-                _text(side.upper(), GREEN if side == "buy" else RED if side in {"sell", "gap"} else MUTED),
-                _text(_money(_num(row.get("amount")), signed=True)),
-                _text(_money(_num(row.get("cash")))),
             )
 
     def _fill_system(self) -> None:
@@ -994,13 +975,10 @@ class DeskApp(App):
             ("nav mark", "MARKED" if desk.nav is not None else "MISSING", desk.fill_basis or "—", GREEN if desk.nav is not None else RED),
             ("sma", "ON" if desk.sma_on else "CASH" if desk.sma_on is False else "—", desk.sma_reason or "—", GREEN if desk.sma_on else RED),
             ("kill switch", "HALT" if desk.halted else "CLEAR", desk.halt_reason or "clear", RED if desk.halted else GREEN),
-            ("reconcile", "SEE NOTE", desk.reconcile_reason or "—", INK),
             ("pending", str(len(desk.pending)), "orders waiting for the open", BLUE if desk.pending else MUTED),
             ("filing fails", str(len(desk.fails)), "AAOIFI fails on the last run", RED if desk.fails else GREEN),
-            ("purify today", _money(desk.purification_today), f"owed {desk.purification_payable:,.2f}", INK),
+            ("purify today", _money(desk.purification_today), "deducted on the ex-date", INK),
             ("purify life", _money(desk.purification_cumulative), "paper ledger, not a wire", MUTED),
-            ("venue", desk.venue, "local paper account" if desk.venue != "alpaca" else "Alpaca paper", BLUE),
-            ("contribution", "ON" if desk.contribution.get("enabled") else "OFF", str(desk.contribution.get("next_date") or "no date"), GREEN if desk.contribution.get("enabled") else MUTED),
             ("names", str(len(desk.holdings)), f"cap {desk.name_cap:.0%}", INK),
         ]
         for label, state, detail, style in status_rows:
@@ -1008,8 +986,6 @@ class DeskApp(App):
         _columns(rules, [("RULE", 18), ("VALUE", 28)])
         for label, value in desk.rules:
             rules.add_row(_text(label, MUTED), _text(value, INK))
-        if desk.contribution:
-            rules.add_row(_text("monthly", MUTED), _text(f"{desk.contribution.get('amount', 0)}  next {desk.contribution.get('next_date') or '—'}", INK))
         rules.add_row(_text("standard", MUTED), _text("AAOIFI 30 / 30 / 70", BLUE))
         _columns(limits, [("SYM", 8), ("LINE", 8), ("GAP", 8), ("DEBT", 8), ("CASH", 8), ("RECV", 8)])
         ordered = sorted(self._rows(), key=lambda row: row.nearest_gap if row.nearest_gap is not None else 99)

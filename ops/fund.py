@@ -1,12 +1,13 @@
 """Shadow-fund loop on the monterey simulator.
 
-Live sessions and history replays share ``monterey.sim``. The paper account,
-halt flag, cash moves, and audit log stay in ``ops/state``. NAV and holdings
-are the ledger under ``ledgers/<book>/<hash>/``.
+Live sessions and history replays share ``monterey.sim``. NAV and holdings
+are the ledger under ``ledgers/<book>/<hash>/``. The paper account (a mirror
+of the ledger's state plus the kill switch) and the audit log are in ``ops/state``.
 """
 
 from __future__ import annotations
 
+import warnings
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -23,7 +24,6 @@ from monterey.spec import BookSpec
 from ops.account import STARTING_CASH, load_account, save_account
 from ops.audit import append_event
 from ops.live_rules import live_spec
-from ops.paths import STATE
 
 
 def live_ledger_path(spec: BookSpec | None = None, root: Path | None = None) -> Path:
@@ -82,19 +82,14 @@ def replay_book(
 
 
 def _sync_account(ledger: Ledger, state_root: Path | None = None) -> None:
-    """Keep the paper account and ops/state/nav.csv aligned with the ledger."""
-    try:
-        account = load_account(state_root)
-        state = SimState.from_dict(ledger.manifest.get("state") or {})
-        if state.cash is not None:
-            account.cash = float(state.cash)
-        if state.positions:
-            account.positions = dict(state.positions)
-        account.pending = list(state.pending or [])
-        save_account(account, state_root)
-    except Exception:
-        pass
-    _mirror_nav_csv(ledger, state_root)
+    """Keep the paper account aligned with the ledger's end state."""
+    account = load_account(state_root)
+    state = SimState.from_dict(ledger.manifest.get("state") or {})
+    if state.cash is not None:
+        account.cash = float(state.cash)
+    account.positions = dict(state.positions or {})
+    account.pending = list(state.pending or [])
+    save_account(account, state_root)
 
 
 def run_live_session(
@@ -105,7 +100,6 @@ def run_live_session(
     state_root: Path | None = None,
     ledger_root: Path | None = None,
     persist: bool = True,
-    venue: str = "local",
 ) -> dict[str, Any]:
     """One market session: refresh facts, step the simulator, mark the ledger."""
     from ops.data import resolve_as_of, refresh_facts
@@ -138,7 +132,7 @@ def run_live_session(
         state = SimState(cash=float(account.cash or capital))
         state.positions = dict(account.positions)
         state.pending = list(account.pending)
-        state.traded = bool(account.positions or account.fills)
+        state.traded = bool(account.positions)
 
     sim = Simulator(spec, data, state=state)
     out = sim.step(want)
@@ -152,18 +146,18 @@ def run_live_session(
     if persist:
         ledger.write(ledger_root or LEDGERS)
         try:
+            # Only this session's data is loaded here, so diagnostics can fall short;
+            # daily_run already rebuilt them from the full history in replay_book.
             diagnose(ledger, data)
-        except Exception:
-            pass
+        except Exception as exc:
+            warnings.warn(f"diagnostics not refreshed for {want}: {exc}", stacklevel=2)
 
     account.cash = float(sim.state.cash)
     account.positions = dict(sim.state.positions)
     account.pending = list(sim.state.pending)
-    account.venue = venue
     nav_row = tables["nav"].iloc[-1].to_dict() if not tables["nav"].empty else {}
     account.purification_cumulative += float(nav_row.get("purification") or 0.0)
     save_account(account, state_root)
-    _mirror_nav_csv(ledger, state_root)
     append_event("run_completed", actor="session", root=state_root, as_of=want.isoformat(), nav=nav_row.get("nav"))
     return {
         "as_of": want.isoformat(),
@@ -178,52 +172,6 @@ def run_live_session(
         "fill_basis": "close_bootstrap" if not sim.state.pending and int(nav_row.get("n_fills") or 0) else ("queued_next_open" if sim.state.pending else "next_open"),
         "ledger": str(ledger.path) if ledger.path else "",
     }
-
-
-def archive_v1_ledger(state_root: Path | None = None, dest: Path | None = None) -> Path:
-    """Copy the CSV paper NAV into a monterey ledger folder for the frozen v1 spec."""
-    spec = BookSpec.load("fcf-sma-v1")
-    nav = pd.read_csv((state_root or STATE) / "nav.csv")
-    nav = nav.rename(columns={"as_of": "date"})
-    nav["date"] = pd.to_datetime(nav["date"])
-    for column, default in (("exposure", None), ("regime_on", None), ("regime_raw", None), ("n_targets", None), ("n_fills", None), ("n_orders", None), ("traded_notional", None), ("costs", 0.0), ("dividends", 0.0), ("purification", None), ("snapshot", None), ("max_gap", None)):
-        if column not in nav.columns:
-            if column == "regime_on" and "sma_on" in nav.columns:
-                nav[column] = nav["sma_on"]
-            elif column == "exposure" and "sma_on" in nav.columns:
-                nav[column] = nav["sma_on"].astype(float)
-            elif column == "purification" and "purification_today" in nav.columns:
-                nav[column] = nav["purification_today"]
-            else:
-                nav[column] = default
-    ledger = Ledger(spec=spec, tables={"nav": nav}, manifest={"mode": "archive", "source": "ops/state/nav.csv", "note": "v1 paper path; positions live in ops/runs"})
-    folder = dest or (LEDGERS / spec.id / spec.hash())
-    return ledger.write(path=folder)
-
-
-def _mirror_nav_csv(ledger: Ledger, state_root: Path | None) -> None:
-    """Keep ops/state/nav.csv in sync so older readers still work during the cutover."""
-    path = (state_root or STATE) / "nav.csv"
-    frame = ledger.nav.copy()
-    if frame.empty:
-        return
-    out = pd.DataFrame(
-        {
-            "as_of": pd.to_datetime(frame["date"]).dt.strftime("%Y-%m-%d"),
-            "nav": frame["nav"],
-            "cash": frame["cash"],
-            "invested": frame["invested"],
-            "daily_return": frame["daily_return"],
-            "n_positions": frame["n_positions"],
-            "sma_on": frame["regime_on"],
-            "halted": False,
-            "purification_today": frame["purification"],
-            "purification_cumulative": frame["purification"].cumsum(),
-            "fill_basis": "",
-        }
-    )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(path, index=False)
 
 
 # ---------------------------------------------------------------- daily job

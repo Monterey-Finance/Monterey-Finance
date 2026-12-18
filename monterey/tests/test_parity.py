@@ -6,11 +6,12 @@ import pandas as pd
 import pytest
 
 from monterey.data import cache_ready, load_research_data
-from monterey.paths import ROOT
+from monterey.ledger import Ledger
+from monterey.paths import LEDGERS
 from monterey.sim import simulate
 from monterey.spec import BookSpec
 
-NAV_CSV = ROOT / "ops" / "state" / "nav.csv"
+V1_LEDGER = LEDGERS / "fcf-sma-v1" / "b4ea8f76159c"  # archived 2026-10-01 from the old paper path
 WINDOW = ("2020-01-02", "2026-09-30")
 
 
@@ -20,7 +21,7 @@ def _month_ends(nav: pd.Series) -> pd.Series:
     return frame.groupby(frame.index.to_period("M")).last()
 
 
-@pytest.mark.skipif(not cache_ready() or not NAV_CSV.exists(), reason="needs the prepared cache and the v1 NAV ledger")
+@pytest.mark.skipif(not cache_ready() or not (V1_LEDGER / "nav.parquet").exists(), reason="needs the prepared cache and the archived v1 ledger")
 def test_v1_parity_month_end_nav():
     """
     The v1 spec must replay the paper path.
@@ -34,7 +35,7 @@ def test_v1_parity_month_end_nav():
     spec = BookSpec.load("fcf-sma-v1")
     data = load_research_data(*WINDOW, progress=False)
     ledger = simulate(spec, data, *WINDOW, progress=False)
-    live = pd.read_csv(NAV_CSV, parse_dates=["as_of"]).set_index("as_of")
+    live = Ledger.read(V1_LEDGER).nav.set_index("date")
     live.index = pd.to_datetime(live.index)
     sim_nav = ledger.nav_series()
     sim_on = ledger.nav.set_index("date")["regime_on"]

@@ -1,7 +1,7 @@
 """A rules change applies only after the audit entry exists.
 
-Proposals edit BookSpec section fields. FrozenRules overlays stay so older
-tests and notebooks keep working.
+Proposals edit BookSpec section fields. A confirmed proposal is written to
+``ops/state/rules_overlay.json``, which ``live_spec`` applies.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 
 from ops.audit import append_event
-from ops.live_rules import BOOK_VERSION, live_rules, live_spec
+from ops.live_rules import LIVE_BOOK, live_spec
 from ops.paths import STATE
 
 ALLOWED = {
@@ -63,7 +63,7 @@ def propose(
         "actor": who,
         "reason": why,
         "changes": clean,
-        "prior_version": BOOK_VERSION,
+        "prior_version": LIVE_BOOK,
         "prior_hash": live_spec(root).hash(),
     }
     path = proposals_path(root)
@@ -95,17 +95,17 @@ def confirm(proposal_id: str, *, actor: str, root: Path | None = None) -> dict:
     if found.get("status") == "confirmed":
         raise ValueError("rules proposal is already confirmed")
     changes = _validate(found.get("changes") or {})
-    current, existing = rules_for_run(root)
-    merged = dict((existing or {}).get("changes") or {})
+    current = live_spec(root)
+    merged = _flatten(_read_overlay(root).get("changes") or {})
     merged.update(changes)
     merged = _validate(merged)
-    old = {key: getattr(current.book, key) for key in merged if hasattr(current.book, key)}
+    old = {key: _spec_value(current, key) for key in merged}
     found["status"] = "confirmed"
     path.write_text(json.dumps({"proposals": rows}, indent=2) + "\n", encoding="utf-8")
     overlay = {
         "id": found["id"],
         "changes": _to_spec_sections(merged),
-        "book_version": BOOK_VERSION,
+        "book_version": LIVE_BOOK,
         "spec_hash": live_spec(root).replace(**_to_spec_sections(merged)).hash(),
     }
     overlay_path(root).write_text(json.dumps(overlay, indent=2) + "\n", encoding="utf-8")
@@ -121,32 +121,16 @@ def confirm(proposal_id: str, *, actor: str, root: Path | None = None) -> dict:
     return overlay
 
 
-def rules_for_run(root: Path | None = None):
-    """Code defaults, then an overlay that has an audit entry."""
-    rules = live_rules()
+def _read_overlay(root: Path | None = None) -> dict:
     path = overlay_path(root)
     if not path.exists():
-        return rules, None
-    overlay = json.loads(path.read_text(encoding="utf-8"))
-    raw = overlay.get("changes") or {}
-    flat = _flatten(raw)
-    if not flat:
-        return rules, None
-    kwargs = {}
-    mapping = {
-        "name_cap": "name_cap",
-        "cost_bps": "cost_bps",
-        "throttle": "throttle",
-        "breach_exit": "breach_exit",
-        "purify": "purify_schedule",
-        "purify_schedule": "purify_schedule",
-    }
-    for key, value in flat.items():
-        if key in mapping:
-            kwargs[mapping[key]] = value
-    if not kwargs:
-        return rules, overlay
-    return rules.with_book(**kwargs), overlay
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _spec_value(spec, key: str):
+    section, name = ALLOWED[key]
+    return (getattr(spec, section, None) or {}).get(name)
 
 
 def _to_spec_sections(changes: dict) -> dict:

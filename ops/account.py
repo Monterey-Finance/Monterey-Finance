@@ -1,4 +1,4 @@
-"""Local paper account. Fake cash and shares. Real prices come from outside."""
+"""Paper account in ops/state/account.json: a mirror of the live ledger, plus the kill switch."""
 
 from __future__ import annotations
 
@@ -13,62 +13,38 @@ STARTING_CASH = 1_000_000.0
 
 @dataclass
 class PaperAccount:
+    """A mirror of the live ledger's cash, shares and open orders, plus the kill switch."""
+
     cash: float = STARTING_CASH
     positions: dict[str, float] = field(default_factory=dict)
     pending: list[dict] = field(default_factory=list)
-    pending_targets: dict[str, float] = field(default_factory=dict)
-    fills: list[dict] = field(default_factory=list)
     halted: bool = False
     halt_reason: str = ""
     purification_cumulative: float = 0.0
-    purification_payable: float = 0.0
-    purified_keys: list[str] = field(default_factory=list)
-    staged_purify_keys: list[str] = field(default_factory=list)
     starting_cash: float = STARTING_CASH
-    rebalance_reason: str = ""
-    venue: str = ""
-    open_batch_id: str = ""
-    contribution_months: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
             "cash": self.cash,
             "positions": self.positions,
             "pending": self.pending,
-            "pending_targets": self.pending_targets,
-            "fills": self.fills[-500:],
             "halted": self.halted,
             "halt_reason": self.halt_reason,
             "purification_cumulative": self.purification_cumulative,
-            "purification_payable": self.purification_payable,
-            "purified_keys": self.purified_keys,
-            "staged_purify_keys": self.staged_purify_keys,
             "starting_cash": self.starting_cash,
-            "rebalance_reason": self.rebalance_reason,
-            "venue": self.venue,
-            "open_batch_id": self.open_batch_id,
-            "contribution_months": self.contribution_months,
         }
 
     @classmethod
     def from_dict(cls, payload: dict) -> "PaperAccount":
+        """Reads older account files too; keys the live path no longer uses are dropped."""
         return cls(
             cash=float(payload.get("cash", STARTING_CASH)),
             positions={str(k): float(v) for k, v in (payload.get("positions") or {}).items()},
             pending=list(payload.get("pending") or []),
-            pending_targets={str(k): float(v) for k, v in (payload.get("pending_targets") or {}).items()},
-            fills=list(payload.get("fills") or []),
             halted=bool(payload.get("halted", False)),
             halt_reason=str(payload.get("halt_reason") or ""),
             purification_cumulative=float(payload.get("purification_cumulative") or 0.0),
-            purification_payable=float(payload.get("purification_payable") or 0.0),
-            purified_keys=[str(k) for k in (payload.get("purified_keys") or [])],
-            staged_purify_keys=[str(k) for k in (payload.get("staged_purify_keys") or [])],
             starting_cash=float(payload.get("starting_cash", STARTING_CASH)),
-            rebalance_reason=str(payload.get("rebalance_reason") or ""),
-            venue=str(payload.get("venue") or ""),
-            open_batch_id=str(payload.get("open_batch_id") or ""),
-            contribution_months=[str(k) for k in (payload.get("contribution_months") or [])],
         )
 
 

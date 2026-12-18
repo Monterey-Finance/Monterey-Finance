@@ -127,7 +127,7 @@ Paper results on new data are the one thing you cannot create later. Each stalle
 
 **Must: safety**
 - [ ] Connect the safety halt to the live path (issue 5)
-- [ ] Repair the v1 parity test (issue 4)
+- [x] Repair the v1 parity test (issue 4, 2026-12-18)
 - [ ] Run the tests automatically on every push
 
 **Must: data**

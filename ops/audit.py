@@ -13,16 +13,8 @@ from ops.paths import STATE
 EVENT_TYPES = (
     "run_completed",
     "run_skipped",
-    "run_halted",
-    "order_batch_approved",
-    "order_batch_cancelled",
-    "purification_posted",
     "rules_version_bumped",
     "override",
-    "halt_cleared",
-    "cash_deposit",
-    "cash_withdrawal",
-    "contribution_set",
 )
 
 

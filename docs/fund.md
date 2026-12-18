@@ -78,7 +78,7 @@ data/snapshots/<hash>/         frozen market facts (gitignored)
 ops/state/                     paper account (ledger mirror + kill switch), audit log, rules overlay
 ```
 
-`monterey.legacy.sleeves` is the frozen selector and weighting code that some brains still call. Do not add new live behaviour there. Put new live behaviour in `monterey/layers/` and, if the decision needs cash, shares, or NAV mid-session, in `monterey/sim/engine.py`.
+`monterey.legacy.sleeves` is the frozen selector code. Only the research brains in `layers/signals/research_brains.py` and papers 01–15 use it; the live path never imports it. Do not add new live behaviour there. Put new live behaviour in `monterey/layers/` and, if the decision needs cash, shares, or NAV mid-session, in `monterey/sim/engine.py`.
 
 Weekday production is `ops.fund.daily_run`, which replays any missed sessions and then calls `run_live_session`. `ops/` makes no trading decisions. If you change a live layer, change `monterey/layers/` and confirm `ops.fund` still steps the same spec. The older `ops/session.py` path was removed on 2026-12-18.
 
@@ -400,9 +400,9 @@ To tighten the activity list, change `EXCLUDED_ACTIVITIES` in `monterey/data/res
 
 ## Brains
 
-Files: `monterey/layers/signals/registry.py`, `monterey/layers/signals/brains.py`. Spec section: `signal`.
+Files: `monterey/layers/signals/registry.py`, `brains.py` (live), `research_brains.py` (papers). Spec section: `signal`.
 
-A brain turns the screened names into a ranked table. It does not set weights, cash, or the SMA.
+A brain turns the screened names into a ranked table. It does not judge Halal status (it reads the screen layer's `is_compliant`), set weights, hold cash, or apply the SMA.
 
 ```python
 @brain("name")
@@ -428,11 +428,11 @@ Symbols on the screen with `is_compliant`.
 
 `run_brain` raises `KeyError` on an unknown name and `ValueError` if `symbol`, `score`, or `market_cap` is missing. An empty table means the whole book is cash after construction.
 
-Importing `monterey.layers.signals` registers the built-in brains. A new brain is a function with `@brain("its_name")` in `brains.py` (or another module imported from `__init__.py`). Then set `signal.brain` to that name.
+Importing `monterey.layers.signals` registers the live brain. The research brains (`roic`, `dual_momentum`, `high_beta`, `sue`, `fcf_layers`) run on `monterey.legacy`, so `run_brain` imports `research_brains.py` only when a spec names one of them. A new brain is a function with `@brain("its_name")` in `brains.py`, built on `Context` and the layers only. Then set `signal.brain` to that name.
 
 ### `fcf_quality`
 
-The live brain. Top slice of compliant names by FCF / sales.
+The live brain. Top slice of screen-passing names by FCF / sales. Candidates come from `fcf_candidates(ctx)`.
 
 ```python
 spec.replace(signal={"brain": "fcf_quality", "params": {"keep_quantile": 0.5, "min_holdings": 20}})
@@ -447,10 +447,7 @@ If the quantile cut leaves fewer names, fill back with the next-highest FCF marg
 **margin_floor** : float or None, default `None`
 Absolute FCF / sales line (for example `0.06`, `0.08`, `0.10`). Names below it are out.
 
-**drop_high_vol_quantile** : float or None, default `None`
-Drop the highest-volatility slice of the selection. `None` keeps them. Not used on the floor path.
-
-Positive FCF and a positive market cap are required before the cut. The score column is `fcf_margin`.
+Positive FCF, a finite FCF margin and a positive market cap are required before the cut. The score column is `fcf_margin`; equal margins rank by market cap. The output also carries `fcf_margin`, `fcf_yield` and `sector`.
 
 ### `fcf_layers`
 
@@ -503,7 +500,7 @@ These call the frozen paper-01–06 selectors. They are available. They are not 
 
 ## Construction
 
-File: `monterey/layers/construction.py`. Spec section: `construction`. Name-cap clipping is `apply_name_cap` in `monterey/legacy/sleeves/weighting.py`.
+File: `monterey/layers/construction.py`. Spec section: `construction`. The name cap (`apply_name_cap`) and the share-class collapse (`collapse_share_classes`, `SHARE_CLASS_MAP`) live in the same file.
 
 ### `build_weights`
 

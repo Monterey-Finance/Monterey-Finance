@@ -57,6 +57,10 @@ def brain(name: str):
 def run_brain(ctx: Context) -> pd.DataFrame:
     name = str(ctx.spec.signal["brain"])
     if name not in BRAINS:
+        # Research brains run on monterey.legacy; load them only when a spec asks for one.
+        from monterey.layers.signals import research_brains  # noqa: F401
+
+    if name not in BRAINS:
         raise KeyError(f"unknown brain {name!r}. Registered: {', '.join(sorted(BRAINS))}")
     out = BRAINS[name](ctx, **dict(ctx.spec.signal.get("params") or {}))
     if out is None or out.empty:

@@ -6,8 +6,10 @@ from typing import Mapping
 
 import pandas as pd
 
-from monterey.legacy.sleeves.weighting import apply_name_cap, collapse_share_classes
 from monterey.spec import BookSpec
+
+# Dual listings of one company. Only the first ticker of each pair may hold weight.
+SHARE_CLASS_MAP = {"GOOGL": "GOOG", "FOX": "FOXA", "NWS": "NWSA"}
 
 
 def build_weights(selected: pd.DataFrame, spec: BookSpec, sectors: dict[str, str] | None = None) -> pd.Series:
@@ -30,7 +32,7 @@ def build_weights(selected: pd.DataFrame, spec: BookSpec, sectors: dict[str, str
     frame["weight"] = raw / raw.sum()
     frame = frame.sort_values("weight", ascending=False)
     if c.get("collapse_share_classes"):
-        # Same as the frozen book: keep the larger listing of a dual class, then renormalise.
+        # Keep the larger listing of a dual class (the frame is sorted by weight), then renormalise.
         frame = collapse_share_classes(frame)
     weights = frame.set_index("symbol")["weight"].astype(float)
     weights = weights[weights > 0]
@@ -41,6 +43,48 @@ def build_weights(selected: pd.DataFrame, spec: BookSpec, sectors: dict[str, str
     if c.get("sector_floors"):
         weights = apply_sector_floors(weights, sectors or {}, c["sector_floors"], c.get("name_cap"))
     return weights.sort_values(ascending=False)
+
+
+def collapse_share_classes(frame: pd.DataFrame, mapping: Mapping[str, str] | None = None) -> pd.DataFrame:
+    """Map dual listings onto one ticker and keep the first row, so GOOG and GOOGL never both hold weight.
+
+    Sort the frame by weight first: the larger listing is the one kept.
+    """
+    if frame.empty or "symbol" not in frame.columns:
+        return frame
+    out = frame.copy()
+    out["symbol"] = out["symbol"].replace(dict(mapping or SHARE_CLASS_MAP))
+    return out.drop_duplicates("symbol", keep="first")
+
+
+def apply_name_cap(weights: pd.Series, cap: float | None) -> pd.Series:
+    """Clip each name at ``cap`` and spread the excess over the uncapped names in proportion.
+
+    Weights are renormalised to sum to 1 first. If every name is at the cap, the
+    book cannot absorb the excess and the clipped weights are renormalised.
+    """
+    w = weights.astype(float).copy()
+    w = w[w > 0]
+    if w.empty or cap is None or cap <= 0:
+        return w
+    total = float(w.sum())
+    if total <= 0:
+        return w
+    w = w / total
+    for _ in range(20):
+        over = w > cap + 1e-12
+        if not over.any():
+            break
+        w.loc[over] = cap
+        leftover = 1.0 - float(w.sum())
+        under = w < cap - 1e-12
+        room = float(w.loc[under].sum())
+        if leftover <= 1e-12 or room <= 0:
+            break
+        w.loc[under] = w.loc[under] + leftover * (w.loc[under] / room)
+    w = w.clip(upper=cap)
+    s = float(w.sum())
+    return w / s if s > 0 else w
 
 
 def apply_sector_cap(

@@ -420,9 +420,6 @@ If the quantile cut leaves fewer names, fill back with the next-highest FCF marg
 **margin_floor** : float or None, default `None`
 Paper 24. Absolute FCF / sales line (try `0.06`, `0.08`, `0.10`). Names below it are out. Do not restack conversion / stability / yield — that is `fcf_layers`. Idle NAV from a short list still earns zero (paper 21 is the yield).
 
-**drop_high_vol_quantile** : float or None, default `None`
-Drop the highest-volatility slice of the selection. `None` keeps them. Not used on the floor path.
-
 Positive FCF and a positive market cap are required before the cut. The score column is `fcf_margin`.
 
 ### `fcf_layers`
@@ -501,7 +498,7 @@ weights = build_weights(detail, spec, rd.sectors)   # index: symbol, values sum 
 apply_name_cap(weights, cap) -> Series
 ```
 
-In `monterey/legacy/sleeves/weighting.py`. Clip every name to `cap` and spread the leftover across names still under the cap, for up to 20 passes. `cap is None` returns the positive weights unchanged.
+In `monterey/layers/construction.py`. Clip every name to `cap` and spread the leftover across names still under the cap, for up to 20 passes. `cap is None` returns the positive weights unchanged.
 
 ### `apply_sector_cap`
 

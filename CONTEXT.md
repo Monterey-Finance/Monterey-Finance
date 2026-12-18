@@ -102,7 +102,7 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 | `monterey/ledger.py` | The table layout every run writes | Active |
 | `monterey/diagnostics/` | Performance, attribution, exposure and compliance reports | Active |
 | `monterey/research.py`, `sprints.py` | Notebook helpers; sprints 16–20; kill-rule scoring | Active |
-| `monterey/legacy/` | Old selectors. The live brain still calls some of them, so do not delete | Frozen |
+| `monterey/legacy/` | Old selectors, used only by research brains and papers 01–15. The live path never loads it | Frozen |
 | `ops/fund.py` | The production loop: `daily_run`, `run_live_session`, `replay_book` | Active |
 | `ops/data.py`, `account.py`, `audit.py`, `live_rules.py`, `paths.py` | Session dates and data refresh, paper account, audit log, live spec, paths | Active |
 | `ops/ruleset.py`, `health.py`, `cli.py` | Rules overlays, risk figures for the desk, `python -m ops` | Active |
@@ -130,6 +130,7 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 | 1 October | **Foundation rebuild.** An audit of v1 found look-ahead in the research switch, no sector screen in ops, dividends and costs not applied, and survivorship bias. The `monterey/` package and v2 replaced it |
 | Oct–3 Nov | Papers 16–26 run against v2 |
 | Nov–Dec | Documentation and Archify architecture reviews. No strategy change |
+| 18 Dec | New live brain: `fcf_quality` and construction run on the layers alone, with no `legacy` code. Replay identical to v2 on every table |
 | 18 Dec | Ops cleanup: removed the pre-October session path (23 `ops` modules, their tests, `ops/runs/`) and tracked junk files. Recoverable from commit `6d1d37dc` |
 
 ### What the research settled

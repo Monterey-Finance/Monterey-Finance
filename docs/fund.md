@@ -65,11 +65,13 @@ monterey/
     ledger.py                  parquet tables every run writes
     diagnostics/               stats, diagnose, diagnostics.json
 ops/
-    fund.py                    live session and catch-up replay on monterey.sim
+    fund.py                    daily_run, live session and catch-up replay on monterey.sim
+    data.py                    last completed session, halalquant refresh
     live_rules.py              LIVE_BOOK and live_spec()
     ruleset.py                 propose / confirm overlays on the live spec
+    account.py, audit.py       paper account and append-only audit log in ops/state
+    health.py                  risk figures the desk shows
     cli.py                     python -m ops
-    session.py, pipeline.py    older SleeveBook path, used by --targets-only
 desk/                          TUI. Reads ledgers. Does not trade.
 ledgers/<book id>/<spec hash>/ official NAV and holdings for that hash
 data/snapshots/<hash>/         frozen market facts (gitignored)
@@ -78,7 +80,7 @@ ops/state/                     paper account, halt, audit, rules overlay, nav.cs
 
 `monterey.legacy.sleeves` is the frozen selector and weighting code that some brains still call. Do not add new live behaviour there. Put new live behaviour in `monterey/layers/` and, if the decision needs cash, shares, or NAV mid-session, in `monterey/sim/engine.py`.
 
-`ops/session.py` still builds an `IntendedBook` through `ops/targets.py` and trades it through `ops/pipeline.py`. That path is what `--targets-only` uses. Weekday production is `ops.fund.run_live_session`. If you change a live layer, change `monterey/layers/` and confirm `ops.fund` still steps the same spec. Do not assume a change in `ops/pipeline.py` is what the live session runs.
+Weekday production is `ops.fund.daily_run`, which replays any missed sessions and then calls `run_live_session`. `ops/` makes no trading decisions. If you change a live layer, change `monterey/layers/` and confirm `ops.fund` still steps the same spec. The older `ops/session.py` path was removed on 2026-12-18.
 
 ---
 
@@ -956,9 +958,9 @@ A new live knob that operators should be able to confirm needs three edits: the 
 
 ### Paper account and halt
 
-`ops/account.py` stores cash, shares, pending orders, and `halted` in `ops/state/account.json`. `run_live_session` will not step while halted. Clear with `python -m ops halt clear --actor … --reason …`.
+`ops/account.py` stores cash, shares, pending orders, and `halted` in `ops/state/account.json`. `run_live_session` will not step while halted. Nothing in the current path sets a halt; to stop the book by hand, set `"halted": true` and a `halt_reason` in that file, and set it back to resume.
 
-Cash deposits and withdrawals (`ops cash`) and the monthly contribution plan change the paper account. They are not BookSpec layers. After a cash move you still need a session to mark NAV.
+There are no paper deposits, withdrawals or contributions. The old commands never reached the ledger and were removed.
 
 ### What is official
 
@@ -970,10 +972,6 @@ Cash deposits and withdrawals (`ops cash`) and the monthly contribution plan cha
 | `ops/state/account.json` | Paper cash, shares, pending, halt |
 | `ops/state/nav.csv` | Cutover mirror for older readers |
 | `ops/state/rules_overlay.json` | Confirmed spec edits |
-
-### Older session path
-
-`python -m ops run --targets-only` still calls `ops.session.run_session`, which builds targets through `ops/targets.py` and can trade through `ops/pipeline.py`. Use that when you need the intended-book tables without going through `monterey.sim`. Do not implement a new live rule only there.
 
 ---
 

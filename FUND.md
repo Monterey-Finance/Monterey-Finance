@@ -14,7 +14,7 @@ How the paper book runs, its current state, and what is being worked on. For goa
 | Live book | `fcf-sma-v2-baseline`, hash `6ca86844209e` |
 | Last marked session | **2026-12-16**, NAV **$1,755,450.55**, all in cash since the 7 December open (switch off) |
 | Automation | Restarted 2026-12-17. Downloads new data, marks the last completed session, and fails the job when NAV is behind |
-| Tests | 76 pass, 1 fails (issue 4) |
+| Tests | 66 pass, 1 fails (issue 4) |
 
 > **Restarted on 2026-12-17.** The 28–30 September marks CI made without membership data were replaced. Sessions from 2026-09-28 to 2026-12-15 were caught up on 2026-12-17 and are listed under `replayed` in the ledger's `manifest.json`. The first forward session marked by the job itself is 2026-12-16.
 
@@ -142,9 +142,9 @@ Until five weekdays in a row are marked unattended, check that each run moved th
 - `ops/state/` ignores new files in git, so a confirmed overlay does not reach the automation by itself.
 - A new hash makes the automation replay from 2020 as a new book.
 
-**7. Paper deposits and withdrawals do not stick.** They change `account.json`, but the live session resumes from the ledger's state and overwrites it. Monthly contributions are applied only in the older path.
+**7. No paper deposits, withdrawals or monthly contributions.** The old `ops cash` and `ops contribute` commands never reached the live ledger, so they were removed on 2026-12-18. Adding money would need a cash-flow input to `monterey.sim`.
 
-**8. `--venue alpaca` sends no orders.** In the production path it only sets a label. The Alpaca paper client exists and is connected only to the older path.
+**8. No broker connection.** The production path fills orders in the simulator only. The old Alpaca paper client was connected only to the removed session path; it was deleted on 2026-12-18 and can be recovered from commit `6d1d37dc` (`ops/alpaca.py`, `ops/venues.py`).
 
 **9. Nearly half the companies that left the index have no data.** Of 121 that left since 2020, 57 have no prices or ratios in the v2 snapshot, so the book could never buy them. That is 52 of 505 index members in January 2020, falling to 4 in January 2026. Examples: ATVI, TWTR, XLNX, ANSS, HES. Some were bought at a premium and some failed, so the effect on results could go either way. Treat the early years of every backtest as approximate.
 
@@ -152,8 +152,8 @@ Until five weekdays in a row are marked unattended, check that each run moved th
 
 - Before 2026-12-17, R2 held only the 28–30 September position, order and fill rows, so CI's `diagnostics.json` covered only a few days. The full tables are now on R2. The previous bucket contents were backed up locally on 2026-12-17.
 - Sector labels are inconsistent ("technology" and "information technology", "healthcare" and "health care"), which would weaken a sector cap.
-- `ops/runs/` (229 MB) and `__pycache__` files are tracked in git.
-- Outdated documents: `Research/README.md` lists papers 21–26 as queued, though they have been run. The PRD describes the old `ops/runs/` file layout.
+- `ops/runs/`, `__pycache__`, `.DS_Store` and egg-info files were removed from git on 2026-12-18. The history still holds them, so a fresh clone is not yet smaller.
+- Outdated documents: `Research/README.md` lists papers 21–26 as queued, though they have been run. The PRD and `Backend & Operations/README.md` describe the removed `ops/runs/` layout and CLI commands.
 
 ---
 

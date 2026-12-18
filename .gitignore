@@ -9,3 +9,8 @@ ledgers/**/cashflows.parquet
 ledgers/**/events.parquet
 ops/state/batches.json
 *.egg-info/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+texput.log

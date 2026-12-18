@@ -14,7 +14,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from monterey.data import from_frames, load_research_data
+from monterey.data import load_research_data
 from monterey.diagnostics import diagnose
 from monterey.ledger import Ledger
 from monterey.paths import LEDGERS
@@ -182,10 +182,8 @@ def run_live_session(
 
 def archive_v1_ledger(state_root: Path | None = None, dest: Path | None = None) -> Path:
     """Copy the CSV paper NAV into a monterey ledger folder for the frozen v1 spec."""
-    from ops.ledger import ledger_path
-
     spec = BookSpec.load("fcf-sma-v1")
-    nav = pd.read_csv(ledger_path(state_root))
+    nav = pd.read_csv((state_root or STATE) / "nav.csv")
     nav = nav.rename(columns={"as_of": "date"})
     nav["date"] = pd.to_datetime(nav["date"])
     for column, default in (("exposure", None), ("regime_on", None), ("regime_raw", None), ("n_targets", None), ("n_fills", None), ("n_orders", None), ("traded_notional", None), ("costs", 0.0), ("dividends", 0.0), ("purification", None), ("snapshot", None), ("max_gap", None)):
@@ -226,16 +224,6 @@ def _mirror_nav_csv(ledger: Ledger, state_root: Path | None) -> None:
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path, index=False)
-
-
-def data_from_lab(lab):
-    return from_frames(
-        lab.metrics,
-        lab.prices,
-        start=lab.start,
-        end=lab.end,
-        extras={"roic_history": lab.roic_history, "sue_events": lab.sue_events},
-    )
 
 
 # ---------------------------------------------------------------- daily job

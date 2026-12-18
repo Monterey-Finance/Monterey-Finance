@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ops.ledger import ledger_path
+from ops.paths import STATE
 
 MIN_SESSIONS = 20
 RF_ANNUAL = 0.02
@@ -94,7 +94,7 @@ def health_report(
 
 
 def _read_nav(root: Path | None) -> pd.DataFrame:
-    path = ledger_path(root)
+    path = (root or STATE) / "nav.csv"
     if not path.exists():
         return pd.DataFrame()
     return pd.read_csv(path)

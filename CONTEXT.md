@@ -1,6 +1,6 @@
 # CONTEXT: Monterey Finance
 
-**Last verified against code:** 2026-12-15 (commit `d94ff732`)
+**Last verified against code:** 2026-12-18 (after the ops cleanup on top of `6d1d37dc`)
 
 Read this first in any new conversation about the project. It covers what Monterey Finance is, why it exists, how it got here, and how the codebase is organised. For how the book runs, what is live, what is broken and what comes next, read [FUND.md](FUND.md).
 
@@ -103,9 +103,9 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 | `monterey/diagnostics/` | Performance, attribution, exposure and compliance reports | Active |
 | `monterey/research.py`, `sprints.py` | Notebook helpers; sprints 16–20; kill-rule scoring | Active |
 | `monterey/legacy/` | Old selectors. The live brain still calls some of them, so do not delete | Frozen |
-| `ops/fund.py` | The production loop | Active |
-| `ops/session.py`, `pipeline.py`, `targets.py`, `venues.py`, `reconcile.py` | Older trading path, not used by production | Legacy |
-| `ops/runs/` | About 28,800 tracked per-day files from the old design | Legacy |
+| `ops/fund.py` | The production loop: `daily_run`, `run_live_session`, `replay_book` | Active |
+| `ops/data.py`, `account.py`, `audit.py`, `live_rules.py`, `paths.py` | Session dates and data refresh, paper account, audit log, live spec, paths | Active |
+| `ops/ruleset.py`, `health.py`, `cli.py` | Rules overlays, risk figures for the desk, `python -m ops` | Active |
 | `ops/state/` | Paper account, audit log, NAV mirror | Active |
 | `desk/` | Read-only terminal UI: `python -m desk` | Active |
 | `Research/papers/` | One folder per study | Active |
@@ -115,7 +115,7 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 
 **Sister repo:** [`halalquant`](https://github.com/regional-specter/halalquant), pinned at v0.4.1. It owns data and Shariah facts. This repo owns strategy, simulation and operations. Locally it sits at `../halalquant`.
 
-**Easy mistake:** `ops/pipeline.py` looks like the trading code, but production goes through `ops/fund.py` into `monterey/sim`. New behaviour belongs in `monterey/layers/`, or in the engine when it depends on cash, holdings or NAV.
+**Where new behaviour goes:** production goes through `ops/fund.py` into `monterey/sim`. `ops/` only schedules and records; it makes no trading decisions. New behaviour belongs in `monterey/layers/`, or in the engine when it depends on cash, holdings or NAV.
 
 ---
 
@@ -130,6 +130,7 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 | 1 October | **Foundation rebuild.** An audit of v1 found look-ahead in the research switch, no sector screen in ops, dividends and costs not applied, and survivorship bias. The `monterey/` package and v2 replaced it |
 | Oct–3 Nov | Papers 16–26 run against v2 |
 | Nov–Dec | Documentation and Archify architecture reviews. No strategy change |
+| 18 Dec | Ops cleanup: removed the pre-October session path (23 `ops` modules, their tests, `ops/runs/`) and tracked junk files. Recoverable from commit `6d1d37dc` |
 
 ### What the research settled
 

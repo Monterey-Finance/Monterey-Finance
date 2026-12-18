@@ -139,7 +139,7 @@ Paper results on new data are the one thing you cannot create later. Each stalle
 
 **Stretch**
 - [ ] Automatic checks for price jumps, missing days and duplicate dividends
-- [ ] Stop tracking `ops/runs/` and `__pycache__`
+- [x] Stop tracking `ops/runs/` and `__pycache__` (2026-12-18)
 
 **Done when:** a test failure reaches you as an alert, the coverage table exists, and the Halal benchmark tracks SPUS reasonably closely from 2020.
 
@@ -257,7 +257,7 @@ Does the stock list beat SPUS and the Halal benchmark when fully invested? If no
 
 **Must**
 - [ ] Adopt a drift band or minimum trade size. Paper 18 cut fills by about 90% with almost no change in results
-- [ ] Connect the production path to the **Alpaca paper account** (issue 8)
+- [ ] Connect the production path to the **Alpaca paper account** (issue 8). The old client can be recovered from commit `6d1d37dc`
 - [ ] Reconcile broker holdings with the ledger daily, and halt on a mismatch
 - [ ] Compare actual paper fills with the assumed 0.10% cost
 - [ ] Practise failures: missing prices, rejected order, the job running twice

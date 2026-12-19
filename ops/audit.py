@@ -15,6 +15,8 @@ EVENT_TYPES = (
     "run_skipped",
     "rules_version_bumped",
     "override",
+    "halted",
+    "halt_cleared",
 )
 
 

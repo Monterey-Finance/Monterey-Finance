@@ -50,6 +50,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     sub.add_parser("health", help="Risk figures from the paper NAV ledger.")
 
+    halt = sub.add_parser("halt", help="Show or clear the safety halt.")
+    halt_sub = halt.add_subparsers(dest="halt_cmd", required=True)
+    halt_sub.add_parser("status")
+    clear = halt_sub.add_parser("clear")
+    clear.add_argument("--actor", required=True)
+    clear.add_argument("--reason", required=True)
+
     args = parser.parse_args(list(argv) if argv is not None else None)
     try:
         return _dispatch(args)
@@ -74,6 +81,8 @@ def _dispatch(args) -> int:
         return _cmd_audit(args)
     if args.cmd == "rules":
         return _cmd_rules(args)
+    if args.cmd == "halt":
+        return _cmd_halt(args)
     if args.cmd == "health":
         from ops.health import health_report
 
@@ -130,6 +139,17 @@ def _cmd_audit(args) -> int:
         since=args.since or None,
     )
     print(json.dumps(rows, indent=2, default=str))
+    return 0
+
+
+def _cmd_halt(args) -> int:
+    from ops.account import load_account
+    from ops.safety import clear_halt
+
+    if args.halt_cmd == "clear":
+        clear_halt(actor=args.actor, reason=args.reason)
+    account = load_account()
+    print(json.dumps({"halted": account.halted, "halt_reason": account.halt_reason}, indent=2))
     return 0
 
 

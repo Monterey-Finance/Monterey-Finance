@@ -53,9 +53,9 @@ def test_cli_lists_only_live_commands(capsys):
     with pytest.raises(SystemExit):
         main(["--help"])
     text = capsys.readouterr().out
-    for command in ("run", "replay", "audit", "rules", "health"):
+    for command in ("run", "replay", "audit", "rules", "health", "halt"):
         assert command in text
-    for gone in ("schedule", "approve", "cancel", "cash", "contribute", "purify", "halt"):
+    for gone in ("schedule", "approve", "cancel", "cash", "contribute", "purify"):
         assert gone not in text
 
 

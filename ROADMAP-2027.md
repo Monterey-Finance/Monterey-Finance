@@ -126,9 +126,9 @@ Paper results on new data are the one thing you cannot create later. Each stalle
 ## January: safety and trusted data · about 60 hours
 
 **Must: safety**
-- [ ] Connect the safety halt to the live path (issue 5)
+- [x] Connect the safety halt to the live path (issue 5) (2026-12-19)
 - [x] Repair the v1 parity test (issue 4, 2026-12-18)
-- [ ] Run the tests automatically on every push
+- [x] Run the tests automatically on every push (2026-12-19)
 
 **Must: data**
 - [ ] **Find prices and filings for companies that left the index** (issue 9). 57 of the 121 that left since 2020 have none. Compare paid sources by price and coverage, then decide

@@ -97,6 +97,7 @@ python -m ops run --as-of today --no-persist     # print only, write nothing
 python -m ops replay --start 2020-01-02 --end 2026-09-30
 python -m ops health
 python -m ops audit list
+python -m ops halt status                     # or: halt clear --actor … --reason …
 python -m ops rules propose --actor ada --reason "…" --name-cap 0.08
 python -m ops rules confirm --id <proposal> --actor ada
 
@@ -105,7 +106,7 @@ python -m monterey v2-baseline
 python -m desk
 ```
 
-`ops run` loads the live spec, steps `monterey.sim` for that date, writes the ledger, updates `ops/state/account.json`, and skips if the day is already marked or the account is halted.
+`ops run` loads the live spec, steps `monterey.sim` for that date, writes the ledger, updates `ops/state/account.json`, and skips if the day is already marked or the account is halted. Every marked session must pass the safety check (NAV positive, no negative cash, a price for every holding, NAV = cash + holdings); a failure halts the book and fails the job before anything is published. Tests run on every push.
 
 ### What is official
 

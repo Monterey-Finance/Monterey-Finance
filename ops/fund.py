@@ -24,6 +24,7 @@ from monterey.spec import BookSpec
 from ops.account import STARTING_CASH, load_account, save_account
 from ops.audit import append_event
 from ops.live_rules import live_spec
+from ops.safety import SafetyHalt, check_ledger, check_session, halt
 
 
 def live_ledger_path(spec: BookSpec | None = None, root: Path | None = None) -> Path:
@@ -143,6 +144,13 @@ def run_live_session(
         ledger.append(tables)
         ledger.manifest["state"] = sim.state.to_dict()
         ledger.manifest["mode"] = "live"
+    nav_row = tables["nav"].iloc[-1].to_dict() if not tables["nav"].empty else {}
+    if nav_row:
+        problem = check_session(nav_row, tables.get("positions", pd.DataFrame()))
+        if problem:
+            if persist:
+                halt(problem, as_of=want, root=state_root)
+            raise SafetyHalt(f"{want}: {problem}. Nothing was written; the book is halted.")
     if persist:
         ledger.write(ledger_root or LEDGERS)
         try:
@@ -155,7 +163,6 @@ def run_live_session(
     account.cash = float(sim.state.cash)
     account.positions = dict(sim.state.positions)
     account.pending = list(sim.state.pending)
-    nav_row = tables["nav"].iloc[-1].to_dict() if not tables["nav"].empty else {}
     account.purification_cumulative += float(nav_row.get("purification") or 0.0)
     save_account(account, state_root)
     append_event("run_completed", actor="session", root=state_root, as_of=want.isoformat(), nav=nav_row.get("nav"))
@@ -240,12 +247,21 @@ def daily_run(as_of: date | str | None = "today", *, refresh: bool = True, progr
     from ops.data import refresh_facts, resolve_as_of
 
     want = resolve_as_of(as_of)
+    account = load_account()
+    if account.halted:
+        raise SafetyHalt(f"The book is halted: {account.halt_reason}. Clear it with `python -m ops halt clear`.")
     before = _last_marked(load_live_ledger())
     if refresh:
         refresh_facts(want)
     ledger = replay_book(HISTORY_START, want, refresh=True, progress=progress)
     replayed = record_replayed(ledger, before, want, reason="catch-up after missed sessions")
     session = run_live_session(want, refresh=False)
+    final = load_live_ledger()
+    failed = None if final is None else check_ledger(final.nav, final.positions, after=before)
+    if failed:
+        day, problem = failed
+        halt(problem, as_of=day)
+        raise SafetyHalt(f"{day}: {problem}. The book is halted; nothing from this run should be published.")
     last_marked = _last_marked(load_live_ledger())
     last_priced = latest_priced_session(want)
     check_fresh(last_marked, last_priced, want)

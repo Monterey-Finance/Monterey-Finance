@@ -919,7 +919,7 @@ from ops.fund import run_live_session
 run_live_session(as_of="today", refresh=False, capital=1_000_000, persist=True) -> dict
 ```
 
-Resolve the date. Optionally refresh the `halalquant` cache. Skip if the paper account is halted, if the date is not a market session, or if that date is already on the ledger. Load or create `SimState` from the live ledger’s manifest. Call `Simulator.step`. Append and write the ledger. Mirror `ops/state/account.json`. Append an audit event.
+Resolve the date. Optionally refresh the `halalquant` cache. Skip if the paper account is halted, if the date is not a market session, or if that date is already on the ledger. Load or create `SimState` from the live ledger’s manifest. Call `Simulator.step`. Run the safety check on the new session; if it fails, halt and raise `SafetyHalt` without writing. Append and write the ledger. Mirror `ops/state/account.json`. Append an audit event.
 
 ### `replay_book`
 
@@ -955,7 +955,14 @@ A new live knob that operators should be able to confirm needs three edits: the 
 
 ### Paper account and halt
 
-`ops/account.py` stores cash, shares, pending orders, and `halted` in `ops/state/account.json`. `run_live_session` will not step while halted. Nothing in the current path sets a halt; to stop the book by hand, set `"halted": true` and a `halt_reason` in that file, and set it back to resume.
+`ops/account.py` stores cash, shares, pending orders, and `halted` in `ops/state/account.json`. `run_live_session` will not step while halted, and `daily_run` raises `SafetyHalt` at the start.
+
+`ops/safety.py` sets the halt. `check_session(nav_row, positions)` returns a reason when NAV is not positive, cash is below −$1, a held name has no price or negative shares, or NAV differs from cash plus holdings by more than $1. `daily_run` runs `check_ledger` over every session it marked; a failure calls `halt(reason, as_of=…)` (account flag plus a `halted` audit event) and raises, so CI uploads and commits nothing.
+
+```bash
+python -m ops halt status
+python -m ops halt clear --actor owner --reason "checked the ledger"   # audited as halt_cleared
+```
 
 There are no paper deposits, withdrawals or contributions. The old commands never reached the ledger and were removed.
 

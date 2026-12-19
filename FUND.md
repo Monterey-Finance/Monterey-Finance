@@ -105,6 +105,7 @@ pip install -e ".[dev]"
 python -m ops run --as-of today                  # refresh data, run one session
 python -m ops replay --start 2020-01-02 --end YYYY-MM-DD   # catch up; does not refresh data
 python -m ops health                             # risk figures
+python -m ops halt status                        # is the book halted, and why
 python -m desk                                   # terminal viewer
 python -m monterey run <book> --start … --end …  # simulate a book
 pytest monterey/tests ops/tests desk/tests
@@ -132,7 +133,7 @@ Until five weekdays in a row are marked unattended, check that each run moved th
 
 **4. Fixed 2026-12-18: the v1 parity test.** It now reads the archived v1 ledger (`ledgers/fcf-sma-v1/b4ea8f76159c`) and passes. The `ops/state/nav.csv` mirror it used to read was removed.
 
-**5. The safety halt is not wired to production.** The check that halts on mismatched holdings, missing prices or negative cash exists only in the older path. `ops/fund.py` respects a halt but never raises one.
+**5. Fixed 2026-12-19: the safety halt.** `ops/safety.py` checks every session the daily job marks: NAV positive, cash not negative, a price for every held name, and NAV equal to cash plus holdings. A failure sets the halt in `account.json`, writes an audit event and fails the job before anything is uploaded or committed. A halted book will not run until `python -m ops halt clear --actor … --reason …`. All 1,750 sessions of the live ledger pass.
 
 **6. Rule changes are unreliable.**
 - After a throttle change is confirmed, confirming any second change fails with "cannot change kind".

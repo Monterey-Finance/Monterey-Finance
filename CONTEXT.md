@@ -10,6 +10,7 @@ Read this first in any new conversation about the project. It covers what Monter
 | What is running, how, and what is broken? | [FUND.md](FUND.md) |
 | What are we building, month by month? | [ROADMAP-2027.md](ROADMAP-2027.md) |
 | Exact function signatures and spec keys | [docs/fund.md](docs/fund.md) |
+| What the tests check, when they run, how to run them | [docs/testing.md](docs/testing.md) |
 | How to write a research notebook | [Research/pipeline.md](Research/pipeline.md) |
 | Frozen kill rules and the papers 07–15 decisions | [Research/book-construction-status.md](Research/book-construction-status.md) |
 | Planned product UI (not built) | [PRD](Backend%20%26%20Operations/PRD.md), [DESIGN](Backend%20%26%20Operations/DESIGN.md) |
@@ -185,6 +186,7 @@ books/*.yaml ─► monterey/layers ─► monterey/sim     one engine, one day 
 | Goal, principle, architecture or Shariah rule changes | CONTEXT.md |
 | Live book, pipeline, known issue or research result changes | FUND.md |
 | A function or spec key changes | `docs/fund.md` |
+| A test is added, removed or renamed | `docs/testing.md` |
 
 Change the "Last verified" date only after checking the code. Replace outdated text instead of appending to it.
 

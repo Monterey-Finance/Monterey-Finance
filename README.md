@@ -115,7 +115,7 @@ Later papers (21 onward) are listed in [`Research/README.md`](Research/README.md
 
 A winner becomes a spec proposal (`python -m ops rules propose …`) and, after audit confirm, the live v3 book.
 
-Layer-by-layer function reference for the fund (spec, layers, simulator, ledger, ops, desk): [`docs/fund.md`](docs/fund.md). Research notebooks use [`Research/pipeline.md`](Research/pipeline.md). Tests (what each checks, when they run, how to run them): [`docs/testing.md`](docs/testing.md).
+Layer-by-layer function reference for the fund (spec, layers, simulator, ledger, ops, desk): [`docs/fund.md`](docs/fund.md). Research notebooks use [`Research/pipeline.md`](Research/pipeline.md). Tests (what each checks, when they run, how to run them): [`docs/testing.md`](docs/testing.md). Adding a feature, from question to live book: [`docs/workflow.md`](docs/workflow.md).
 
 ## How the systems run
 

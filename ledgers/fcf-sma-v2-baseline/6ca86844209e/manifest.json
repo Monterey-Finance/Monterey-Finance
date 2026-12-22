@@ -15,15 +15,15 @@
     "breached": {},
     "last_close": {},
     "last_targets": {},
-    "last_day": "2026-12-18",
+    "last_day": "2026-12-21",
     "last_nav": 1755450.5540427985,
     "peak_nav": null,
     "nav_braked": false,
     "brake_peak": null
   },
   "start": "2020-01-02",
-  "end": "2026-12-18",
-  "sessions": 1751,
+  "end": "2026-12-21",
+  "sessions": 1752,
   "last_nav": 1755450.5540427985,
   "replayed": [
     {

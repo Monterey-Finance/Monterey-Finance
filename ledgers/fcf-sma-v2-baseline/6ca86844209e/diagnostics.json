@@ -73,18 +73,18 @@
   ],
   "performance": {
     "start": "2020-01-02",
-    "end": "2026-12-22",
-    "sessions": 1753,
+    "end": "2026-12-24",
+    "sessions": 1755,
     "total_return": 0.7572058806722,
-    "cagr": 0.08423229200878013,
-    "volatility": 0.14936736383903043,
+    "cagr": 0.08416346827490129,
+    "volatility": 0.14928226183583543,
     "max_drawdown": -0.24822817697859467,
     "drawdown_peak": "2021-12-27",
     "drawdown_trough": "2023-03-13",
-    "calmar": 0.3393341281156961,
-    "sharpe": 0.48400923947797675,
-    "sortino": 0.6037805396998167,
-    "var_95": 0.016051505538938908,
+    "calmar": 0.339056868157876,
+    "sharpe": 0.48358018979683803,
+    "sortino": 0.6032120735450992,
+    "var_95": 0.016039107608032326,
     "cvar_95": 0.023787856698867946
   },
   "yearly": [
@@ -143,18 +143,18 @@
     "SPUS": {
       "performance": {
         "start": "2020-01-02",
-        "end": "2026-12-22",
-        "sessions": 1753,
-        "total_return": 1.8239499917720963,
-        "cagr": 0.16059339385683802,
-        "volatility": 0.21419642714241047,
+        "end": "2026-12-24",
+        "sessions": 1755,
+        "total_return": 1.857172900236025,
+        "cagr": 0.1624049819096698,
+        "volatility": 0.2140926737086983,
         "max_drawdown": -0.3080151286248147,
         "drawdown_peak": "2020-02-19",
         "drawdown_trough": "2020-03-23",
-        "calmar": 0.521381513219283,
-        "sharpe": 0.7111089246561416,
-        "sortino": 0.9469994557224999,
-        "var_95": 0.020786759878958224,
+        "calmar": 0.5272630037191813,
+        "sharpe": 0.7184081176922523,
+        "sortino": 0.9562565319138777,
+        "var_95": 0.02075020190396176,
         "cvar_95": 0.031335408606369235
       },
       "yearly": [
@@ -196,17 +196,17 @@
         },
         {
           "year": 2026,
-          "return": 0.0693247829,
+          "return": 0.0819050621,
           "intra_year_drawdown": -0.1632591182,
-          "year_end": 54.4000015259
+          "year_end": 55.0400009155
         }
       ],
       "relative": {
-        "beta": 0.4553799942860774,
-        "tracking_error": 0.16249600261987768,
-        "alpha": 0.00293307369677379,
-        "correlation": 0.653025970742353,
-        "up_capture": 0.6233977738689507,
+        "beta": 0.4552895352682894,
+        "tracking_error": 0.16243109977870038,
+        "alpha": 0.002163721072589296,
+        "correlation": 0.6529520166593559,
+        "up_capture": 0.622572252382513,
         "down_capture": 0.6371470086196426
       },
       "selection": {
@@ -252,18 +252,18 @@
         ]
       },
       "always_invested": {
-        "total_return": 1.3756500221728114,
-        "cagr": 0.13216539363993185,
+        "total_return": 1.4035988185250616,
+        "cagr": 0.13395468103515618,
         "max_drawdown": -0.31300303417940467,
-        "calmar": 0.4222495605719218
+        "calmar": 0.42796607830445843
       },
       "switch": {
         "cuts": 20,
-        "raises": 19,
+        "raises": 20,
         "off_day_loss": -0.2928279868894301,
-        "on_day_missed": 0.4549284101293092,
-        "out_of_market": -0.11884466976908636,
-        "days_not_invested": 372,
+        "on_day_missed": 0.46466805681733137,
+        "out_of_market": -0.10847814664932165,
+        "days_not_invested": 374,
         "by_year": [
           {
             "year": 2020,
@@ -311,8 +311,8 @@
             "year": 2026,
             "cuts": 3,
             "off_day_loss": -0.062737453566855,
-            "on_day_missed": 0.03275398363219528,
-            "days_not_invested": 33
+            "on_day_missed": 0.03966749143518822,
+            "days_not_invested": 35
           }
         ]
       }
@@ -320,18 +320,18 @@
     "SPY": {
       "performance": {
         "start": "2020-01-02",
-        "end": "2026-12-22",
-        "sessions": 1753,
-        "total_return": 1.4668930374706117,
-        "cagr": 0.13830335054668796,
-        "volatility": 0.20143582700839177,
+        "end": "2026-12-24",
+        "sessions": 1755,
+        "total_return": 1.5059258327918914,
+        "cagr": 0.14075185900705955,
+        "volatility": 0.2013587242276396,
         "max_drawdown": -0.33717265401236196,
         "drawdown_peak": "2020-02-19",
         "drawdown_trough": "2020-03-23",
-        "calmar": 0.4101855500464675,
-        "sharpe": 0.6465767745998715,
-        "sortino": 0.8043561027711603,
-        "var_95": 0.01773343532891821,
+        "calmar": 0.4174474333315865,
+        "sharpe": 0.6572188844265535,
+        "sortino": 0.8172821800234663,
+        "var_95": 0.017732458789538785,
         "cvar_95": 0.030242674176827185
       },
       "yearly": [
@@ -373,17 +373,17 @@
         },
         {
           "year": 2026,
-          "return": 0.0769469532,
+          "return": 0.0939871124,
           "intra_year_drawdown": -0.1161868544,
-          "year_end": 728.700012207
+          "year_end": 740.2299804688
         }
       ],
       "relative": {
-        "beta": 0.43258624635593496,
-        "tracking_error": 0.16667760264235496,
-        "alpha": 0.015953539063549415,
-        "correlation": 0.5833829161038857,
-        "up_capture": 0.6889354554436868,
+        "beta": 0.43240478314080916,
+        "tracking_error": 0.16663293562178907,
+        "alpha": 0.014966898186109847,
+        "correlation": 0.5832472955086322,
+        "up_capture": 0.6875559172736154,
         "down_capture": 0.7003821977702195
       },
       "selection": {
@@ -429,18 +429,18 @@
         ]
       },
       "always_invested": {
-        "total_return": 1.3449304941476838,
-        "cagr": 0.13005340505698104,
+        "total_return": 1.3820335183284738,
+        "cagr": 0.1324906337527163,
         "max_drawdown": -0.33530757050967575,
-        "calmar": 0.38786301442373244
+        "calmar": 0.3951316504763888
       },
       "switch": {
         "cuts": 20,
-        "raises": 19,
+        "raises": 20,
         "off_day_loss": -0.2928279868894301,
-        "on_day_missed": 0.4178187924666268,
-        "out_of_market": -0.12137503887956802,
-        "days_not_invested": 372,
+        "on_day_missed": 0.4289962060441119,
+        "out_of_market": -0.10747286000490341,
+        "days_not_invested": 374,
         "by_year": [
           {
             "year": 2020,
@@ -488,15 +488,15 @@
             "year": 2026,
             "cuts": 3,
             "off_day_loss": -0.062737453566855,
-            "on_day_missed": 0.031946338879595304,
-            "days_not_invested": 33
+            "on_day_missed": 0.040081716320433,
+            "days_not_invested": 35
           }
         ]
       }
     }
   },
   "trading": {
-    "annual_turnover": 4.3666623880634585,
+    "annual_turnover": 4.361584651467526,
     "traded_notional": 80228900.99253178,
     "costs": 80228.9009925318,
     "by_year_notional": {
@@ -564,23 +564,23 @@
     },
     {
       "year": 2026,
-      "names": 111.4101382488,
-      "top5": 0.4688244219,
-      "top10": 0.6180518811,
-      "capped": 3.6129032258,
-      "effective_names": 18.885077883
+      "names": 111.4357798165,
+      "top5": 0.4686864927,
+      "top10": 0.6178273268,
+      "capped": 3.6100917431,
+      "effective_names": 18.8972118005
     }
   ],
   "sectors": {
-    "information technology": 0.6346265695539286,
-    "health care": 0.09611676774192893,
-    "communication services": 0.09314149945474147,
-    "industrials": 0.05603710656060283,
-    "financials": 0.05369260653623457,
-    "consumer discretionary": 0.033270261390161704,
-    "consumer staples": 0.021167266253593386,
-    "materials": 0.007434354424733443,
-    "energy": 0.004513568084075177
+    "information technology": 0.6333103186743247,
+    "health care": 0.09728055285130685,
+    "communication services": 0.09294831879312641,
+    "industrials": 0.05592088247806451,
+    "financials": 0.0535812450774302,
+    "consumer discretionary": 0.03391217611069296,
+    "consumer staples": 0.021123364163511207,
+    "materials": 0.007418935159262537,
+    "energy": 0.004504206692280643
   },
   "compliance": {
     "excluded_exposure": {
@@ -600,29 +600,7 @@
       "posts": 718,
       "share_of_dividends": 0.005256362506736139
     },
-    "watch_list": [
-      {
-        "symbol": "AMGN",
-        "ratio": "debt_ratio",
-        "value": 0.2857905202498862,
-        "line": 0.3,
-        "gap": 0.014209479750113774
-      },
-      {
-        "symbol": "BIIB",
-        "ratio": "debt_ratio",
-        "value": 0.288284610713625,
-        "line": 0.3,
-        "gap": 0.011715389286375
-      },
-      {
-        "symbol": "YUM",
-        "ratio": "debt_ratio",
-        "value": 0.28311307361026994,
-        "line": 0.3,
-        "gap": 0.01688692638973005
-      }
-    ],
+    "watch_list": [],
     "delistings": 1
   }
 }

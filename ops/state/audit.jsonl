@@ -3636,3 +3636,4 @@
 {"id": "10f519b4a6144b16a65637d73388dc9c", "ts": "2026-12-19T01:43:08.873180+00:00", "type": "run_skipped", "actor": "session", "recorded_not_legal_signoff": true, "as_of": "2026-12-18", "reason": "already marked"}
 {"id": "d6c42ed40c524e05a85b0503625d968b", "ts": "2026-12-22T03:36:17.213750+00:00", "type": "run_skipped", "actor": "session", "recorded_not_legal_signoff": true, "as_of": "2026-12-21", "reason": "already marked"}
 {"id": "a00a3a5d3f8c4a6389dff039fd60bb4b", "ts": "2026-12-23T02:58:36.176197+00:00", "type": "run_skipped", "actor": "session", "recorded_not_legal_signoff": true, "as_of": "2026-12-22", "reason": "already marked"}
+{"id": "bf372e51c2dd47a2a699e47931b22bd9", "ts": "2026-12-25T02:51:30.367620+00:00", "type": "run_skipped", "actor": "session", "recorded_not_legal_signoff": true, "as_of": "2026-12-24", "reason": "already marked"}
